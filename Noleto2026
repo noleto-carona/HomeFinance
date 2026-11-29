@@ -1538,6 +1538,150 @@
       "day": 10,
       "category": "Moradia",
       "paid": true
+    },
+    {
+      "id": 1795912994170.2776,
+      "monthKey": "2026-11",
+      "description": "AGUA / DEB.AUT",
+      "amount": 78.29,
+      "day": 7,
+      "category": "Moradia",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.446,
+      "monthKey": "2026-11",
+      "description": "ALUGUEL",
+      "amount": 1120,
+      "day": 10,
+      "category": "Moradia",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.7668,
+      "monthKey": "2026-11",
+      "description": "CARTÃO CAIXA 4441",
+      "amount": 84,
+      "day": 9,
+      "category": "Cartão de Crédito",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.4724,
+      "monthKey": "2026-11",
+      "description": "ENERGIA / DEB.AUTO",
+      "amount": 281.09,
+      "day": 10,
+      "category": "Moradia",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.214,
+      "monthKey": "2026-11",
+      "description": "CARTÃO CAIXA 0287",
+      "amount": 1146,
+      "day": 11,
+      "category": "Cartão de Crédito",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.185,
+      "monthKey": "2026-11",
+      "description": "CLARO / DEB.AUTO",
+      "amount": 140,
+      "day": 12,
+      "category": "TELEFONIA",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.1782,
+      "monthKey": "2026-11",
+      "description": "MANUTENÇÃO CX",
+      "amount": 16,
+      "day": 12,
+      "category": "Serviços",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.0305,
+      "monthKey": "2026-11",
+      "description": "SEGURO VIDA BB",
+      "amount": 50.43,
+      "day": 13,
+      "category": "Saúde",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.1787,
+      "monthKey": "2026-11",
+      "description": "BOLETO ITAU SIENA",
+      "amount": 554,
+      "day": 15,
+      "category": "Transporte",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.4907,
+      "monthKey": "2026-11",
+      "description": "INTERNET",
+      "amount": 100,
+      "day": 10,
+      "category": "INTERNET",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.2668,
+      "monthKey": "2026-11",
+      "description": "CredFatto Murfato",
+      "amount": 1765.9,
+      "day": 10,
+      "category": "Cartão de Crédito",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.1294,
+      "monthKey": "2026-11",
+      "description": "CARTÃO C6 BANK",
+      "amount": 3015.98,
+      "day": 10,
+      "category": "Moradia",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.6956,
+      "monthKey": "2026-11",
+      "description": "RÉGIS NUBANK EMPRÉSTIMO",
+      "amount": 0,
+      "day": 12,
+      "category": "Moradia",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.9778,
+      "monthKey": "2026-11",
+      "description": "Celular pai 5/5",
+      "amount": 66,
+      "day": 10,
+      "category": "TELEFONIA",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.7454,
+      "monthKey": "2026-11",
+      "description": "Muaythay Hevellyn ",
+      "amount": 200,
+      "day": 10,
+      "category": "Outros",
+      "paid": false
+    },
+    {
+      "id": 1795912994171.5498,
+      "monthKey": "2026-11",
+      "description": "PRESENTE HEVELLYN 1/3",
+      "amount": 88,
+      "day": 10,
+      "category": "Moradia",
+      "paid": false
     }
   ],
   "categories": [
@@ -1629,6 +1773,13 @@
       "otherIncome": 1165,
       "cardReimburse": 800,
       "loanReturn": 150
+    },
+    "2026-11": {
+      "goal": 6000,
+      "salary": 0,
+      "otherIncome": 1100,
+      "cardReimburse": 530,
+      "loanReturn": 150
     }
   },
   "monthLocks": {
@@ -1642,5 +1793,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-11-09T00:50:22.061Z"
+  "backupDate": "2026-11-29T00:48:34.661Z"
 }
