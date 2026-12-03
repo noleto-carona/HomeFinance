@@ -296,6 +296,51 @@
       "day": 10,
       "category": "Lazer",
       "paid": false
+    },
+    {
+      "id": 1796305484233.1284,
+      "monthKey": "2026-11",
+      "description": "C6 BANK ",
+      "amount": 679.04,
+      "day": 10,
+      "category": "Cartão de Crédito",
+      "paid": false
+    },
+    {
+      "id": 1796305484233.536,
+      "monthKey": "2026-11",
+      "description": "CARTÃO NU BANK GOOGLE ONE",
+      "amount": 4.5,
+      "day": 10,
+      "category": "Cartão de Crédito",
+      "paid": false
+    },
+    {
+      "id": 1796305484233.2231,
+      "monthKey": "2026-11",
+      "description": "PERFUME 04/08 CARTÃO CAIXA",
+      "amount": 101.85,
+      "day": 10,
+      "category": "Outros",
+      "paid": false
+    },
+    {
+      "id": 1796305484233.116,
+      "monthKey": "2026-11",
+      "description": "PARCELAMENTO 3/6",
+      "amount": 126,
+      "day": 3,
+      "category": "Outros",
+      "paid": false
+    },
+    {
+      "id": 1796305484233.1375,
+      "monthKey": "2026-11",
+      "description": "GASOLINA LAZER",
+      "amount": 150,
+      "day": 10,
+      "category": "Lazer",
+      "paid": false
     }
   ],
   "categories": [
@@ -358,5 +403,5 @@
     "2026-6": true,
     "2026-7": true
   },
-  "backupDate": "2026-11-03T13:38:40.950Z"
+  "backupDate": "2026-12-03T14:13:09.203Z"
 }
