@@ -1561,16 +1561,16 @@
       "id": 1795912994171.7668,
       "monthKey": "2026-11",
       "description": "CARTÃO CAIXA 4441",
-      "amount": 84,
+      "amount": 84.35,
       "day": 9,
       "category": "Cartão de Crédito",
-      "paid": false
+      "paid": true
     },
     {
       "id": 1795912994171.4724,
       "monthKey": "2026-11",
       "description": "ENERGIA / DEB.AUTO",
-      "amount": 281.09,
+      "amount": 332.63,
       "day": 10,
       "category": "Moradia",
       "paid": false
@@ -1579,7 +1579,7 @@
       "id": 1795912994171.214,
       "monthKey": "2026-11",
       "description": "CARTÃO CAIXA 0287",
-      "amount": 1146,
+      "amount": 1744.9,
       "day": 11,
       "category": "Cartão de Crédito",
       "paid": false
@@ -1633,7 +1633,7 @@
       "id": 1795912994171.2668,
       "monthKey": "2026-11",
       "description": "CredFatto Murfato",
-      "amount": 1765.9,
+      "amount": 1774.89,
       "day": 10,
       "category": "Cartão de Crédito",
       "paid": false
@@ -1661,6 +1661,15 @@
       "monthKey": "2026-11",
       "description": "PRESENTE HEVELLYN 2/3",
       "amount": 88,
+      "day": 10,
+      "category": "Moradia",
+      "paid": false
+    },
+    {
+      "id": 1796304215336,
+      "monthKey": "2026-11",
+      "description": "CARTÃO NU BANK ",
+      "amount": 477.44,
       "day": 10,
       "category": "Moradia",
       "paid": false
@@ -1775,5 +1784,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-11-29T00:50:30.160Z"
+  "backupDate": "2026-12-03T13:44:11.866Z"
 }
