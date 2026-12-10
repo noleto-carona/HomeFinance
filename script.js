@@ -16,6 +16,10 @@ let monthlySettings = {};
 let monthLocks = {};
 let githubToken = '';
 let githubRepo = '';
+let suppressAutoSync = false;
+let autoSyncInProgress = false;
+let autoSyncQueued = false;
+let autoUploadTimer = null;
 
 // Elementos DOM
 const expenseListEl = document.getElementById('expense-list');
@@ -215,10 +219,19 @@ function init() {
     updateMonthDisplay();
     render();
     setupEventListeners();
+
+    // Se o perfil já foi aberto neste aparelho, o token/repo ficam salvos.
+    // Assim, ao reabrir o app, ele busca a versão mais nova sem pedir a senha.
+    autoSyncFromGithub();
+    window.addEventListener('online', () => autoSyncFromGithub());
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') autoSyncFromGithub();
+    });
 }
 
 // Migração e Carregamento
 function loadData() {
+    suppressAutoSync = true;
     const savedExpenses = localStorage.getItem('expenses');
     const savedCategories = localStorage.getItem('categories');
     const savedSettings = localStorage.getItem('monthlySettings');
@@ -317,20 +330,24 @@ function loadData() {
         }));
         saveData();
     }
+    suppressAutoSync = false;
 }
 
 function saveData() {
     localStorage.setItem('expenses', JSON.stringify(expenses));
     render();
+    markLocalDataChanged();
 }
 
 function saveCategories() {
     localStorage.setItem('categories', JSON.stringify(categories));
     renderSettings(); // Atualizar lista nas configs
+    markLocalDataChanged();
 }
 
 function saveMonthlySettings() {
     localStorage.setItem('monthlySettings', JSON.stringify(monthlySettings));
+    markLocalDataChanged();
 }
 
 function getSettingsForCurrentMonth() {
@@ -755,6 +772,7 @@ function setupEventListeners() {
             monthLocks[key] = nowLocked;
             localStorage.setItem('monthLocks', JSON.stringify(monthLocks));
             refreshLockUI();
+            markLocalDataChanged();
         });
     }
 
@@ -1036,162 +1054,320 @@ function saveGithubConfig() {
     githubRepo = repo;
     localStorage.setItem('githubToken', token);
     localStorage.setItem('githubRepo', repo);
+    localStorage.removeItem('githubLastSyncSha');
+    localStorage.removeItem('githubLastSyncBackupDate');
     updateCurrentUserUI();
     showCustomModal('Sucesso', 'Configuração salva com sucesso!');
+    autoSyncFromGithub();
 }
 
-async function uploadToGithub() {
-    if (!githubToken || !githubRepo) {
-        showCustomModal('Atenção', 'Configure o Token e Repositório primeiro.');
+function hasGithubSyncConfig() {
+    return !!(githubToken && githubRepo);
+}
+
+function getGithubDataPath() {
+    const filename = localStorage.getItem('githubFileName') || 'dados_financeiros.json';
+    return `https://api.github.com/repos/${githubRepo}/contents/${filename}`;
+}
+
+function githubHeaders() {
+    return {
+        'Authorization': `token ${githubToken}`,
+        'Accept': 'application/vnd.github.v3+json'
+    };
+}
+
+function localDataSnapshot() {
+    return {
+        expenses,
+        categories,
+        monthlySettings,
+        monthLocks
+    };
+}
+
+function normalizedDataSnapshot(data) {
+    return JSON.stringify({
+        expenses: data.expenses || [],
+        categories: data.categories || [],
+        monthlySettings: data.monthlySettings || {},
+        monthLocks: data.monthLocks || {}
+    });
+}
+
+function markLocalDataChanged() {
+    if (suppressAutoSync || !hasGithubSyncConfig()) return;
+    localStorage.setItem('githubLocalDirty', 'true');
+    localStorage.setItem('githubLocalUpdatedAt', new Date().toISOString());
+    scheduleAutoUpload();
+}
+
+function scheduleAutoUpload() {
+    if (!hasGithubSyncConfig()) return;
+    clearTimeout(autoUploadTimer);
+    autoUploadTimer = setTimeout(() => {
+        uploadToGithub({ automatic: true });
+    }, 1500);
+}
+
+function decodeGithubContent(content) {
+    const binaryString = atob(String(content || '').replace(/\s/g, ''));
+    const bytes = new Uint8Array(binaryString.length);
+    for (let i = 0; i < binaryString.length; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+    }
+    return new TextDecoder('utf-8').decode(bytes);
+}
+
+async function fetchRemoteGithubData() {
+    const response = await fetch(getGithubDataPath(), { headers: githubHeaders() });
+    if (response.status === 404) return null;
+    if (!response.ok) {
+        throw new Error('Erro de acesso ao GitHub (' + response.status + '). Verifique Token/Repo.');
+    }
+    const data = await response.json();
+    const parsed = JSON.parse(decodeGithubContent(data.content));
+    if (!parsed.expenses || !parsed.categories) {
+        throw new Error('Formato de arquivo inválido.');
+    }
+    return { sha: data.sha, parsed };
+}
+
+function rememberSyncedRemote(sha, backupDate) {
+    if (sha) localStorage.setItem('githubLastSyncSha', sha);
+    if (backupDate) localStorage.setItem('githubLastSyncBackupDate', backupDate);
+    localStorage.removeItem('githubLocalDirty');
+}
+
+function applyRemoteGithubData(parsed, sha) {
+    suppressAutoSync = true;
+    try {
+        expenses = parsed.expenses || [];
+        categories = parsed.categories || [...DEFAULT_CATEGORIES];
+        monthlySettings = parsed.monthlySettings || {};
+        monthLocks = parsed.monthLocks || {};
+
+        localStorage.setItem('expenses', JSON.stringify(expenses));
+        localStorage.setItem('categories', JSON.stringify(categories));
+        localStorage.setItem('monthlySettings', JSON.stringify(monthlySettings));
+        localStorage.setItem('monthLocks', JSON.stringify(monthLocks));
+        rememberSyncedRemote(sha, parsed.backupDate);
+        updateCurrentUserUI();
+        render();
+        renderSettings();
+        refreshLockUI();
+    } finally {
+        suppressAutoSync = false;
+    }
+}
+
+async function autoSyncFromGithub() {
+    if (!hasGithubSyncConfig()) return;
+    if (autoSyncInProgress) {
+        autoSyncQueued = true;
         return;
     }
 
+    autoSyncInProgress = true;
+    try {
+        const remote = await fetchRemoteGithubData();
+        const localDirty = localStorage.getItem('githubLocalDirty') === 'true';
+        const lastSyncSha = localStorage.getItem('githubLastSyncSha') || '';
+
+        if (!remote) {
+            if (localDirty) await uploadToGithub({ automatic: true, skipAutoSyncLock: true });
+            return;
+        }
+
+        const sameContent = normalizedDataSnapshot(localDataSnapshot()) === normalizedDataSnapshot(remote.parsed);
+        if (sameContent) {
+            rememberSyncedRemote(remote.sha, remote.parsed.backupDate);
+            return;
+        }
+
+        if (localDirty && lastSyncSha && remote.sha !== lastSyncSha) {
+            showGithubStatus('Há alterações neste aparelho e no GitHub. Nada foi sobrescrito.', 'error');
+            showCustomModal(
+                'Sincronização pausada',
+                'Há alterações neste aparelho e também uma versão diferente no GitHub.\n\nNada foi sobrescrito. Use Baixar ou Enviar manualmente para escolher qual versão fica.'
+            );
+            return;
+        }
+
+        if (localDirty) {
+            await uploadToGithub({ automatic: true, skipAutoSyncLock: true, remote });
+            return;
+        }
+
+        // Sem alteração local pendente, o GitHub é a fonte mais nova.
+        // Isso também cobre a primeira abertura após atualizar o app.
+        applyRemoteGithubData(remote.parsed, remote.sha);
+        showGithubStatus('Dados atualizados do GitHub.', 'success');
+    } catch (error) {
+        console.warn('Sincronização automática não concluída:', error);
+        showGithubStatus('Não foi possível sincronizar agora. Tentaremos de novo ao reabrir.', 'error');
+    } finally {
+        autoSyncInProgress = false;
+        if (autoSyncQueued) {
+            autoSyncQueued = false;
+            autoSyncFromGithub();
+        }
+    }
+}
+
+async function uploadToGithub(options = {}) {
+    const automatic = !!options.automatic;
+    if (!hasGithubSyncConfig()) {
+        if (!automatic) showCustomModal('Atenção', 'Configure o Token e Repositório primeiro.');
+        return false;
+    }
+    if (autoSyncInProgress && !options.skipAutoSyncLock) {
+        autoSyncQueued = true;
+        return false;
+    }
+
     const btn = document.getElementById('github-sync-upload-btn');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
-    btn.disabled = true;
+    const originalText = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+        btn.disabled = true;
+    }
+    if (!options.skipAutoSyncLock) autoSyncInProgress = true;
 
     try {
+        const remote = Object.prototype.hasOwnProperty.call(options, 'remote')
+            ? options.remote
+            : await fetchRemoteGithubData();
+        const lastSyncSha = localStorage.getItem('githubLastSyncSha') || '';
+
+        if (remote && normalizedDataSnapshot(localDataSnapshot()) === normalizedDataSnapshot(remote.parsed)) {
+            rememberSyncedRemote(remote.sha, remote.parsed.backupDate);
+            if (!automatic) showCustomModal('Sucesso', 'Dados já estavam sincronizados com o GitHub. ✅');
+            return true;
+        }
+
+        // No envio automático, nunca sobrescreve uma versão remota que
+        // mudou desde a última sincronização deste aparelho.
+        if (automatic && remote && lastSyncSha && remote.sha !== lastSyncSha) {
+            showGithubStatus('Há uma versão diferente no GitHub. Nada foi sobrescrito.', 'error');
+            showCustomModal(
+                'Sincronização pausada',
+                'Há alterações neste aparelho e também uma versão diferente no GitHub.\n\nNada foi sobrescrito. Use Baixar ou Enviar manualmente para escolher qual versão fica.'
+            );
+            return false;
+        }
+
+        const backupDate = new Date().toISOString();
         const data = {
             expenses,
             categories,
             monthlySettings,
             monthLocks,
-            backupDate: new Date().toISOString()
+            backupDate
         };
 
-        // Convert to Base64 (handling UTF-8)
         const jsonContent = JSON.stringify(data, null, 2);
-        const encoder = new TextEncoder();
-        const dataArray = encoder.encode(jsonContent);
-        let base64Content = '';
-        const len = dataArray.byteLength;
-        for (let i = 0; i < len; i++) {
-            base64Content += String.fromCharCode(dataArray[i]);
-        }
-        base64Content = btoa(base64Content);
-
-        // 1. Get current SHA if file exists
-        const filename = localStorage.getItem('githubFileName') || 'dados_financeiros.json';
-        const path = `https://api.github.com/repos/${githubRepo}/contents/${filename}`;
-        let sha = null;
-
-        try {
-            const checkResponse = await fetch(path, {
-                headers: {
-                    'Authorization': `token ${githubToken}`,
-                    'Accept': 'application/vnd.github.v3+json'
-                }
-            });
-            if (checkResponse.ok) {
-                const checkData = await checkResponse.json();
-                sha = checkData.sha;
-            }
-        } catch (e) {
-            console.log('Arquivo ainda não existe ou erro de rede', e);
+        const dataArray = new TextEncoder().encode(jsonContent);
+        let binaryContent = '';
+        for (let i = 0; i < dataArray.byteLength; i++) {
+            binaryContent += String.fromCharCode(dataArray[i]);
         }
 
-        // 2. Upload/Update
         const body = {
             message: `Backup HomeFinance: ${new Date().toLocaleString()}`,
-            content: base64Content
+            content: btoa(binaryContent)
         };
-        if (sha) body.sha = sha;
+        if (remote && remote.sha) body.sha = remote.sha;
 
-        const response = await fetch(path, {
+        const response = await fetch(getGithubDataPath(), {
             method: 'PUT',
             headers: {
-                'Authorization': `token ${githubToken}`,
-                'Content-Type': 'application/json',
-                'Accept': 'application/vnd.github.v3+json'
+                ...githubHeaders(),
+                'Content-Type': 'application/json'
             },
             body: JSON.stringify(body)
         });
 
-        if (response.ok) {
-            showCustomModal('Sucesso', 'Backup enviado com sucesso! ✅');
-        } else {
-            const err = await response.json();
+        if (!response.ok) {
+            const err = await response.json().catch(() => ({}));
             throw new Error(err.message || 'Erro no upload');
         }
 
+        const result = await response.json().catch(() => ({}));
+        rememberSyncedRemote(result.content && result.content.sha, backupDate);
+        showGithubStatus('Dados sincronizados com o GitHub.', 'success');
+        if (!automatic) showCustomModal('Sucesso', 'Dados sincronizados com o GitHub. ✅');
+        return true;
     } catch (error) {
-        showCustomModal('Erro', `Erro: ${error.message}`);
+        console.warn('Envio para o GitHub não concluído:', error);
+        showGithubStatus('Não foi possível enviar agora. A alteração ficou salva neste aparelho.', 'error');
+        if (!automatic) showCustomModal('Erro', `Erro: ${error.message}`);
+        return false;
     } finally {
-        btn.innerHTML = originalText;
-        btn.disabled = false;
+        if (!options.skipAutoSyncLock) {
+            autoSyncInProgress = false;
+            if (autoSyncQueued) {
+                autoSyncQueued = false;
+                autoSyncFromGithub();
+            }
+        }
+        if (btn) {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
     }
 }
 
-async function downloadFromGithub() {
-    if (!githubToken || !githubRepo) {
-        showCustomModal('Atenção', 'Configure o Token e Repositório primeiro.');
-        return;
+async function downloadFromGithub(options = {}) {
+    const automatic = !!options.automatic;
+    if (!hasGithubSyncConfig()) {
+        if (!automatic) showCustomModal('Atenção', 'Configure o Token e Repositório primeiro.');
+        return false;
     }
+
+    const doDownload = async () => {
+        const btn = document.getElementById('github-sync-download-btn');
+        const originalText = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Baixando...';
+            btn.disabled = true;
+        }
+
+        try {
+            const remote = await fetchRemoteGithubData();
+            if (!remote) {
+                if (!automatic) {
+                    showCustomModal('Novo Perfil', 'Nenhum arquivo de dados encontrado para este usuário.\nO sistema iniciará vazio e criará o arquivo ao salvar.');
+                }
+                return false;
+            }
+
+            applyRemoteGithubData(remote.parsed, remote.sha);
+            showGithubStatus('Dados atualizados do GitHub.', 'success');
+            if (!automatic) showCustomModal('Sucesso', 'Dados atualizados do GitHub. ✅');
+            return true;
+        } catch (error) {
+            console.warn('Download do GitHub não concluído:', error);
+            showGithubStatus('Não foi possível baixar agora.', 'error');
+            if (!automatic) showCustomModal('Erro', `Erro: ${error.message}`);
+            return false;
+        } finally {
+            if (btn) {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+    };
+
+    if (automatic) return doDownload();
 
     showCustomModal(
         'Atenção',
         'Isso substituirá seus dados locais pelos do GitHub.\nTem certeza que deseja continuar?',
-        async () => {
-            const btn = document.getElementById('github-sync-download-btn');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Baixando...';
-            btn.disabled = true;
-
-            try {
-                const filename = localStorage.getItem('githubFileName') || 'dados_financeiros.json';
-                const path = `https://api.github.com/repos/${githubRepo}/contents/${filename}`;
-                const response = await fetch(path, {
-                    headers: {
-                        'Authorization': `token ${githubToken}`,
-                        'Accept': 'application/vnd.github.v3+json'
-                    }
-                });
-
-                if (response.status === 404) {
-                    // Arquivo não existe (Novo Perfil)
-                    showCustomModal('Novo Perfil', 'Nenhum arquivo de dados encontrado para este usuário.\nO sistema iniciará vazio e criará o arquivo ao salvar.');
-                    setTimeout(() => location.reload(), 2000);
-                    return;
-                }
-
-                if (!response.ok) throw new Error('Erro de acesso ao GitHub (' + response.status + '). Verifique Token/Repo.');
-
-                const data = await response.json();
-
-                // Decode Base64
-                const binaryString = atob(data.content);
-                const bytes = new Uint8Array(binaryString.length);
-                for (let i = 0; i < binaryString.length; i++) {
-                    bytes[i] = binaryString.charCodeAt(i);
-                }
-                const decoder = new TextDecoder('utf-8');
-                const jsonContent = decoder.decode(bytes);
-
-                const parsed = JSON.parse(jsonContent);
-
-                // Validate basic structure
-                if (!parsed.expenses || !parsed.categories) {
-                    throw new Error('Formato de arquivo inválido.');
-                }
-
-                // Update Local Storage
-                localStorage.setItem('expenses', JSON.stringify(parsed.expenses));
-                localStorage.setItem('categories', JSON.stringify(parsed.categories));
-                if (parsed.monthlySettings) localStorage.setItem('monthlySettings', JSON.stringify(parsed.monthlySettings));
-                if (parsed.monthLocks) localStorage.setItem('monthLocks', JSON.stringify(parsed.monthLocks));
-
-                showCustomModal('Sucesso', 'Dados restaurados! Recarregando...');
-                setTimeout(() => location.reload(), 1500);
-
-            } catch (error) {
-                showCustomModal('Erro', `Erro: ${error.message}`);
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            }
-        },
-        true // Show Cancel button
+        doDownload,
+        true
     );
+    return false;
 }
 
 function showGithubStatus(msg, type) {
@@ -1338,14 +1514,16 @@ async function handleProfileLogin() {
                 localStorage.removeItem('monthlySettings');
                 localStorage.removeItem('monthLocks');
                 localStorage.removeItem('accordionState');
-                
-                // 3. Tentar baixar dados
-                showCustomModal('Sucesso', `${profileName} carregado! Baixando dados de ${finalFilename}...`);
-                
-                // Pequeno delay para UI atualizar
-                setTimeout(() => {
-                    downloadFromGithub(); // Esta função já recarrega a página ao final
-                }, 500);
+                localStorage.removeItem('githubLastSyncSha');
+                localStorage.removeItem('githubLastSyncBackupDate');
+                localStorage.removeItem('githubLocalDirty');
+                localStorage.removeItem('githubLocalUpdatedAt');
+
+                // 3. Baixar direto, sem outra confirmação. Nas próximas
+                // aberturas, a configuração salva permite sincronizar
+                // automaticamente sem digitar a senha novamente.
+                showGithubStatus(`${profileName} carregado. Baixando dados...`, 'success');
+                downloadFromGithub({ automatic: true });
             },
             true // Show Cancel button
         );
