@@ -1761,7 +1761,7 @@
       "salary": 7480,
       "otherIncome": 1760,
       "cardReimburse": 0,
-      "loanReturn": 1965,
+      "loanReturn": 1211,
       "incomeEntries": [
         {
           "id": "legacy-salary",
@@ -1779,9 +1779,9 @@
         },
         {
           "id": "legacy-card-reimburse",
-          "name": "Devolução de cartão",
+          "name": "Cartão Crédito Fabrício",
           "type": "Devolução",
-          "amount": 1815,
+          "amount": 1061,
           "note": "Cartão"
         },
         {
@@ -1805,5 +1805,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-10T17:29:34.357Z"
+  "backupDate": "2026-12-10T17:30:46.388Z"
 }
