@@ -1786,7 +1786,7 @@
         },
         {
           "id": "legacy-loan-return",
-          "name": "Devolução de empréstimos",
+          "name": "Reembolso Gasolina Hemilly",
           "type": "Devolução",
           "amount": 150,
           "note": "Empréstimos"
@@ -1805,5 +1805,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-10T17:28:55.153Z"
+  "backupDate": "2026-12-10T17:29:34.357Z"
 }
