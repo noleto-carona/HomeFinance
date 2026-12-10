@@ -2001,16 +2001,20 @@
           "amount": 7873.57,
           "expectedAmount": 7873.57,
           "receivedAmount": 7873.57,
-          "note": ""
+          "note": "",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         },
         {
           "id": "legacy-other-income",
-          "name": "Outras receitas",
+          "name": "Saque Aniversário",
           "type": "Outra receita",
           "amount": 1170,
           "expectedAmount": 1170,
           "receivedAmount": 1170,
-          "note": ""
+          "note": "Saque Aniversário",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         },
         {
           "id": "legacy-card-reimburse",
@@ -2019,7 +2023,9 @@
           "amount": 315,
           "expectedAmount": 315,
           "receivedAmount": 315,
-          "note": "Cartão"
+          "note": "Cartão",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         },
         {
           "id": "legacy-loan-return",
@@ -2028,7 +2034,9 @@
           "amount": 150,
           "expectedAmount": 150,
           "receivedAmount": 150,
-          "note": "Empréstimos"
+          "note": "Empréstimos",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         }
       ]
     },
@@ -2173,5 +2181,5 @@
     "2026-7": true,
     "2026-9": false
   },
-  "backupDate": "2026-12-10T19:22:18.411Z"
+  "backupDate": "2026-12-10T19:23:03.695Z"
 }
