@@ -1366,7 +1366,8 @@ input:checked+.slider:before {
 
     .trend-percent {
         margin-bottom: 2px;
-        font-size: 0.5rem;
+        font-size: 0.55rem !important;
+        letter-spacing: -0.3px;
     }
 
     .trend-label {
