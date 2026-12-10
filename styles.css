@@ -1102,9 +1102,13 @@ input:checked+.slider:before {
 /* Receitas detalhadas */
 .income-summary {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1.2fr;
+    grid-template-columns: 1fr 1fr;
     gap: var(--spacing-sm);
     margin: var(--spacing-lg) 0 var(--spacing-md);
+}
+
+.income-summary > div:first-child {
+    grid-column: 1 / -1;
 }
 
 .income-summary > div {
