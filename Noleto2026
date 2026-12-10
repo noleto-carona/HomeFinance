@@ -1776,12 +1776,12 @@
         },
         {
           "id": "legacy-other-income",
-          "name": "1° Parcela 13°",
+          "name": "13° Salário",
           "type": "Outra receita",
           "amount": 1760,
-          "expectedAmount": 1760,
+          "expectedAmount": 3132.8,
           "receivedAmount": 1760,
-          "note": "",
+          "note": "1° Parcela recebida",
           "carriedToMonthKey": "",
           "carriedEntryId": ""
         },
@@ -1852,5 +1852,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-10T17:53:32.995Z"
+  "backupDate": "2026-12-10T17:58:19.973Z"
 }
