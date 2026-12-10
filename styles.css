@@ -155,6 +155,7 @@ body {
     z-index: 10;
     position: relative;
     overflow: hidden;
+    flex-shrink: 0;
 }
 
 /* Decorative circles in header */
@@ -407,8 +408,10 @@ button:disabled {
 .content {
     flex: 1;
     overflow-y: auto;
-    padding: var(--spacing-md);
-    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+    padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md);
+    padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-top: var(--spacing-lg);
+    scroll-padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
     display: none;
     scrollbar-width: none;
     /* Firefox */
