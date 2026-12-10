@@ -1713,12 +1713,12 @@
         },
         {
           "id": "legacy-other-income",
-          "name": "FGTS Caixa Sem Justificativa",
+          "name": "FGTS Caixa",
           "type": "Outra receita",
           "amount": 5322.76,
           "expectedAmount": 5322.76,
           "receivedAmount": 5322.76,
-          "note": "",
+          "note": "Apareceu na Conta",
           "carriedToMonthKey": "",
           "carriedEntryId": ""
         },
@@ -2181,5 +2181,5 @@
     "2026-7": true,
     "2026-9": false
   },
-  "backupDate": "2026-12-10T19:23:03.695Z"
+  "backupDate": "2026-12-10T19:23:47.243Z"
 }
