@@ -1760,8 +1760,38 @@
       "goal": 6000,
       "salary": 7480,
       "otherIncome": 1760,
-      "cardReimburse": 1815,
-      "loanReturn": 150
+      "cardReimburse": 0,
+      "loanReturn": 1965,
+      "incomeEntries": [
+        {
+          "id": "legacy-salary",
+          "name": "Salário",
+          "type": "Salário",
+          "amount": 7480,
+          "note": ""
+        },
+        {
+          "id": "legacy-other-income",
+          "name": "1° Parcela 13°",
+          "type": "Outra receita",
+          "amount": 1760,
+          "note": ""
+        },
+        {
+          "id": "legacy-card-reimburse",
+          "name": "Devolução de cartão",
+          "type": "Devolução",
+          "amount": 1815,
+          "note": "Cartão"
+        },
+        {
+          "id": "legacy-loan-return",
+          "name": "Devolução de empréstimos",
+          "type": "Devolução",
+          "amount": 150,
+          "note": "Empréstimos"
+        }
+      ]
     }
   },
   "monthLocks": {
@@ -1775,5 +1805,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-10T17:05:56.518Z"
+  "backupDate": "2026-12-10T17:28:55.153Z"
 }
