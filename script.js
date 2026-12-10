@@ -635,7 +635,7 @@ function renderIncomeEntries() {
         li.className = 'settings-item';
         const pending = Math.max(0, entry.expectedAmount - entry.receivedAmount);
         const meta = [entry.type, entry.note].filter(Boolean).join(' • ');
-        const pendingMeta = pending > 0 ? `Esperado ${formatCurrency(entry.expectedAmount)} • Falta ${formatCurrency(pending)}` : '';
+        const pendingMeta = pending > 0 ? `<span class="income-entry-meta">Esperado ${formatCurrency(entry.expectedAmount)}</span><span class="income-entry-meta">Falta ${formatCurrency(pending)}</span>` : '';
         const carryButton = pending > 0
             ? (entry.carriedToMonthKey
                 ? '<span class="income-entry-meta">Diferença já lançada no mês seguinte</span>'
@@ -645,7 +645,7 @@ function renderIncomeEntries() {
             <div class="income-entry-main">
                 <span class="income-entry-name">${escapeHtml(entry.name)}</span>
                 <span class="income-entry-meta">${escapeHtml(meta)}</span>
-                ${pendingMeta ? `<span class="income-entry-meta">${escapeHtml(pendingMeta)}</span>` : ''}
+                ${pendingMeta}
                 ${carryButton}
             </div>
             <div class="income-entry-side">
