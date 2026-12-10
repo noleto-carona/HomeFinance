@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Controle Financeiro</title>
-    <link rel="stylesheet" href="styles.css?v=2.1">
+    <link rel="stylesheet" href="styles.css?v=2.2">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="manifest" href="manifest.json">
@@ -264,33 +264,60 @@
                 <div class="accordion-content hidden" id="accordion-month">
                     <div class="dashboard-section">
                         <h3>Receitas e Meta do Mês</h3>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="monthly-goal-input">Meta de Gastos</label>
-                                <input type="text" id="monthly-goal-input" inputmode="decimal" placeholder="0,00">
+                        <div class="form-group">
+                            <label for="monthly-goal-input">Meta de Gastos</label>
+                            <input type="text" id="monthly-goal-input" inputmode="decimal" placeholder="0,00">
+                        </div>
+                        <button id="save-month-settings-btn" class="submit-btn">Salvar Meta do Mês</button>
+
+                        <div class="income-summary">
+                            <div>
+                                <span>Total de receitas</span>
+                                <strong id="income-total-value">R$ 0,00</strong>
                             </div>
-                            <div class="form-group">
-                                <label for="salary-input">Salário</label>
-                                <input type="text" id="salary-input" inputmode="decimal" placeholder="0,00">
+                            <div>
+                                <span>Salário</span>
+                                <strong id="income-salary-value">R$ 0,00</strong>
+                            </div>
+                            <div>
+                                <span>Extras e devoluções</span>
+                                <strong id="income-extra-value">R$ 0,00</strong>
                             </div>
                         </div>
-                        <div class="form-row">
+
+                        <h4 class="income-subtitle">De onde veio o dinheiro</h4>
+                        <ul id="income-entry-list" class="settings-list"></ul>
+                        <p id="income-empty" class="income-empty hidden">Nenhuma receita detalhada neste mês.</p>
+
+                        <div class="income-form">
+                            <h4 id="income-form-title" class="income-subtitle">Adicionar receita</h4>
                             <div class="form-group">
-                                <label for="other-income-input">Outras Receitas</label>
-                                <input type="text" id="other-income-input" inputmode="decimal" placeholder="0,00">
+                                <label for="income-name-input">Nome / origem</label>
+                                <input type="text" id="income-name-input" placeholder="Ex: Fabrício, esposa, empresa">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="income-type-input">Tipo</label>
+                                    <select id="income-type-input">
+                                        <option>Salário</option>
+                                        <option>13º</option>
+                                        <option>Férias</option>
+                                        <option>Devolução</option>
+                                        <option>Outra receita</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="income-amount-input">Valor</label>
+                                    <input type="text" id="income-amount-input" inputmode="decimal" placeholder="0,00">
+                                </div>
                             </div>
                             <div class="form-group">
-                                <label for="card-reimburse-input">Devoluções de Cartão</label>
-                                <input type="text" id="card-reimburse-input" inputmode="decimal" placeholder="0,00">
+                                <label for="income-note-input">Referente a (opcional)</label>
+                                <input type="text" id="income-note-input" placeholder="Ex: cartão, empréstimo, 2ª parcela">
                             </div>
+                            <button id="save-income-entry-btn" class="submit-btn">Adicionar receita</button>
+                            <button id="cancel-income-edit-btn" class="delete-btn hidden">Cancelar edição</button>
                         </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="loan-return-input">Devoluções de Empréstimos</label>
-                                <input type="text" id="loan-return-input" inputmode="decimal" placeholder="0,00">
-                            </div>
-                        </div>
-                        <button id="save-month-settings-btn" class="submit-btn">Salvar Configurações do Mês</button>
                         
                         <!-- Área de Troca de Senha -->
                         <div style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 15px;">
@@ -418,7 +445,7 @@
     </div>
 
     <script src="profiles.js"></script>
-    <script src="script.js?v=2.4"></script>
+    <script src="script.js?v=2.5"></script>
 </body>
 
 </html>

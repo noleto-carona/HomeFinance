@@ -57,11 +57,20 @@ const settingsCategoryListEl = document.getElementById('settings-category-list')
 const addCategoryBtn = document.getElementById('add-category-btn');
 const resetBtn = document.getElementById('reset-data-btn');
 const monthlyGoalInput = document.getElementById('monthly-goal-input');
-const salaryInput = document.getElementById('salary-input');
-const otherIncomeInput = document.getElementById('other-income-input');
-const cardReimburseInput = document.getElementById('card-reimburse-input');
-const loanReturnInput = document.getElementById('loan-return-input');
+const incomeEntryListEl = document.getElementById('income-entry-list');
+const incomeEmptyEl = document.getElementById('income-empty');
+const incomeTotalValueEl = document.getElementById('income-total-value');
+const incomeSalaryValueEl = document.getElementById('income-salary-value');
+const incomeExtraValueEl = document.getElementById('income-extra-value');
+const incomeNameInput = document.getElementById('income-name-input');
+const incomeTypeInput = document.getElementById('income-type-input');
+const incomeAmountInput = document.getElementById('income-amount-input');
+const incomeNoteInput = document.getElementById('income-note-input');
+const incomeFormTitleEl = document.getElementById('income-form-title');
+const saveIncomeEntryBtn = document.getElementById('save-income-entry-btn');
+const cancelIncomeEditBtn = document.getElementById('cancel-income-edit-btn');
 const saveMonthSettingsBtn = document.getElementById('save-month-settings-btn');
+let editingIncomeEntryId = null;
 const cumulativeDeficitEl = document.getElementById('cumulative-deficit');
 
 // Formatação
@@ -145,9 +154,67 @@ function updateCurrentUserUI() {
     userNameDisplayEl.textContent = displayName;
 }
 
+function parseMoneyValue(value) {
+    let text = String(value ?? '0').trim().replace(/[^\d,.-]/g, '');
+    if (text.includes(',')) {
+        text = text.replace(/\./g, '').replace(',', '.');
+    }
+    const number = parseFloat(text);
+    return Number.isFinite(number) ? number : 0;
+}
+
+function legacyIncomeEntries(settings) {
+    const entries = [];
+    const add = (id, name, type, amount, note = '') => {
+        const value = Number(amount) || 0;
+        if (value !== 0) entries.push({ id, name, type, amount: value, note });
+    };
+    add('legacy-salary', 'Salário', 'Salário', settings.salary);
+    add('legacy-other-income', 'Outras receitas', 'Outra receita', settings.otherIncome);
+    add('legacy-card-reimburse', 'Devolução de cartão', 'Devolução', settings.cardReimburse, 'Cartão');
+    add('legacy-loan-return', 'Devolução de empréstimos', 'Devolução', settings.loanReturn, 'Empréstimos');
+    return entries;
+}
+
+function getIncomeEntries(settings) {
+    if (!settings) return [];
+    if (Array.isArray(settings.incomeEntries)) {
+        return settings.incomeEntries.map(entry => ({
+            id: entry.id,
+            name: entry.name || 'Receita',
+            type: entry.type || 'Outra receita',
+            amount: Number(entry.amount) || 0,
+            note: entry.note || ''
+        }));
+    }
+    return legacyIncomeEntries(settings);
+}
+
+function syncLegacyIncomeFields(settings) {
+    const entries = getIncomeEntries(settings);
+    settings.incomeEntries = entries;
+    settings.salary = entries.filter(e => e.type === 'Salário').reduce((sum, e) => sum + e.amount, 0);
+    settings.loanReturn = entries.filter(e => e.type === 'Devolução').reduce((sum, e) => sum + e.amount, 0);
+    settings.cardReimburse = 0;
+    settings.otherIncome = entries
+        .filter(e => e.type !== 'Salário' && e.type !== 'Devolução')
+        .reduce((sum, e) => sum + e.amount, 0);
+    return settings;
+}
+
+function ensureMonthSettings(key) {
+    if (!monthlySettings[key]) {
+        monthlySettings[key] = { goal: MONTHLY_GOAL, salary: 0, otherIncome: 0, cardReimburse: 0, loanReturn: 0, incomeEntries: [] };
+    }
+    if (!Array.isArray(monthlySettings[key].incomeEntries)) {
+        syncLegacyIncomeFields(monthlySettings[key]);
+    }
+    return monthlySettings[key];
+}
+
 function computeIncomeForMonthKey(key) {
     const s = monthlySettings[key] || {};
-    return (s.salary || 0) + (s.otherIncome || 0) + (s.cardReimburse || 0) + (s.loanReturn || 0);
+    return getIncomeEntries(s).reduce((sum, entry) => sum + entry.amount, 0);
 }
 
 function computeMonthlyExpensesTotal(key) {
@@ -355,7 +422,7 @@ function saveMonthlySettings() {
 
 function getSettingsForCurrentMonth() {
     const key = getMonthKey(currentDate);
-    const defaults = { goal: MONTHLY_GOAL, salary: 0, otherIncome: 0, cardReimburse: 0, loanReturn: 0 };
+    const defaults = { goal: MONTHLY_GOAL, salary: 0, otherIncome: 0, cardReimburse: 0, loanReturn: 0, incomeEntries: [] };
     return monthlySettings[key] ? { ...defaults, ...monthlySettings[key] } : defaults;
 }
 
@@ -421,7 +488,7 @@ function renderSummary(list) {
     const pendingTotal = list.filter(e => !e.paid).reduce((acc, curr) => acc + curr.amount, 0);
     const paidTotal = list.filter(e => e.paid).reduce((acc, curr) => acc + curr.amount, 0);
     const s = getSettingsForCurrentMonth();
-    const incomeTotal = (s.salary || 0) + (s.otherIncome || 0) + (s.cardReimburse || 0) + (s.loanReturn || 0);
+    const incomeTotal = computeIncomeForMonthKey(getMonthKey(currentDate));
     const balance = incomeTotal - total;
 
     totalExpensesEl.textContent = formatCurrency(total);
@@ -487,7 +554,7 @@ function renderDashboard(monthlyList) {
             deficit = computeYearlyDeficit(year);
         } else {
             const s = getSettingsForCurrentMonth();
-            const incomeTotal = (s.salary || 0) + (s.otherIncome || 0) + (s.cardReimburse || 0) + (s.loanReturn || 0);
+            const incomeTotal = computeIncomeForMonthKey(getMonthKey(currentDate));
             deficit = Math.max(0, total - incomeTotal);
         }
         dashboardDeficitValueEl.textContent = deficit > 0 ? formatCurrency(-deficit) : formatCurrency(0);
@@ -528,6 +595,125 @@ function renderDashboard(monthlyList) {
     });
 }
 
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
+}
+
+function renderIncomeEntries() {
+    if (!incomeEntryListEl) return;
+    const key = getMonthKey(currentDate);
+    const settings = ensureMonthSettings(key);
+    const entries = getIncomeEntries(settings);
+    const total = entries.reduce((sum, entry) => sum + entry.amount, 0);
+    const salaryTotal = entries.filter(e => e.type === 'Salário').reduce((sum, e) => sum + e.amount, 0);
+
+    if (incomeTotalValueEl) incomeTotalValueEl.textContent = formatCurrency(total);
+    if (incomeSalaryValueEl) incomeSalaryValueEl.textContent = formatCurrency(salaryTotal);
+    if (incomeExtraValueEl) incomeExtraValueEl.textContent = formatCurrency(total - salaryTotal);
+    if (incomeEmptyEl) incomeEmptyEl.classList.toggle('hidden', entries.length > 0);
+
+    incomeEntryListEl.innerHTML = '';
+    entries.forEach(entry => {
+        const li = document.createElement('li');
+        li.className = 'settings-item';
+        const meta = [entry.type, entry.note].filter(Boolean).join(' • ');
+        li.innerHTML = `
+            <div class="income-entry-main">
+                <span class="income-entry-name">${escapeHtml(entry.name)}</span>
+                <span class="income-entry-meta">${escapeHtml(meta)}</span>
+            </div>
+            <div class="income-entry-side">
+                <span class="income-entry-amount">${formatCurrency(entry.amount)}</span>
+                <div class="settings-actions">
+                    <button class="icon-btn edit-income-btn" data-id="${escapeHtml(entry.id)}" title="Editar receita"><i class="fas fa-edit"></i></button>
+                    <button class="icon-btn del-income-btn" data-id="${escapeHtml(entry.id)}" title="Excluir receita"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+        `;
+        incomeEntryListEl.appendChild(li);
+    });
+
+    incomeEntryListEl.querySelectorAll('.edit-income-btn').forEach(btn => {
+        btn.onclick = () => editIncomeEntry(btn.dataset.id);
+    });
+    incomeEntryListEl.querySelectorAll('.del-income-btn').forEach(btn => {
+        btn.onclick = () => deleteIncomeEntry(btn.dataset.id);
+    });
+}
+
+function resetIncomeForm() {
+    editingIncomeEntryId = null;
+    if (incomeNameInput) incomeNameInput.value = '';
+    if (incomeTypeInput) incomeTypeInput.value = 'Salário';
+    if (incomeAmountInput) incomeAmountInput.value = '';
+    if (incomeNoteInput) incomeNoteInput.value = '';
+    if (incomeFormTitleEl) incomeFormTitleEl.textContent = 'Adicionar receita';
+    if (saveIncomeEntryBtn) saveIncomeEntryBtn.textContent = 'Adicionar receita';
+    if (cancelIncomeEditBtn) cancelIncomeEditBtn.classList.add('hidden');
+}
+
+function editIncomeEntry(id) {
+    const settings = ensureMonthSettings(getMonthKey(currentDate));
+    const entry = getIncomeEntries(settings).find(item => String(item.id) === String(id));
+    if (!entry) return;
+    editingIncomeEntryId = entry.id;
+    incomeNameInput.value = entry.name;
+    incomeTypeInput.value = entry.type;
+    incomeAmountInput.value = Number(entry.amount || 0).toFixed(2).replace('.', ',');
+    incomeNoteInput.value = entry.note || '';
+    incomeFormTitleEl.textContent = 'Editar receita';
+    saveIncomeEntryBtn.textContent = 'Salvar receita';
+    cancelIncomeEditBtn.classList.remove('hidden');
+    incomeNameInput.focus();
+}
+
+function deleteIncomeEntry(id) {
+    const settings = ensureMonthSettings(getMonthKey(currentDate));
+    const entry = getIncomeEntries(settings).find(item => String(item.id) === String(id));
+    if (!entry || !confirm(`Excluir a receita "${entry.name}" de ${formatCurrency(entry.amount)}?`)) return;
+    settings.incomeEntries = getIncomeEntries(settings).filter(item => String(item.id) !== String(id));
+    syncLegacyIncomeFields(settings);
+    if (String(editingIncomeEntryId) === String(id)) resetIncomeForm();
+    saveMonthlySettings();
+    render();
+}
+
+function saveIncomeEntry() {
+    const name = incomeNameInput.value.trim();
+    const amount = parseMoneyValue(incomeAmountInput.value);
+    if (!name) {
+        alert('Informe o nome ou a origem da receita.');
+        incomeNameInput.focus();
+        return;
+    }
+    if (amount <= 0) {
+        alert('Informe um valor maior que zero.');
+        incomeAmountInput.focus();
+        return;
+    }
+
+    const settings = ensureMonthSettings(getMonthKey(currentDate));
+    const entries = getIncomeEntries(settings);
+    const entry = {
+        id: editingIncomeEntryId || Date.now(),
+        name,
+        type: incomeTypeInput.value,
+        amount,
+        note: incomeNoteInput.value.trim()
+    };
+    const index = entries.findIndex(item => String(item.id) === String(entry.id));
+    if (index >= 0) entries[index] = entry;
+    else entries.push(entry);
+
+    settings.incomeEntries = entries;
+    syncLegacyIncomeFields(settings);
+    resetIncomeForm();
+    saveMonthlySettings();
+    render();
+}
+
 function renderSettings() {
     settingsCategoryListEl.innerHTML = '';
 
@@ -559,11 +745,10 @@ function renderSettings() {
     });
 
     const s = getSettingsForCurrentMonth();
-    if (monthlyGoalInput) monthlyGoalInput.value = Number(s.goal || 0).toFixed(2).replace('.', ',');
-    if (salaryInput) salaryInput.value = Number(s.salary || 0).toFixed(2).replace('.', ',');
-    if (otherIncomeInput) otherIncomeInput.value = Number(s.otherIncome || 0).toFixed(2).replace('.', ',');
-    if (cardReimburseInput) cardReimburseInput.value = Number(s.cardReimburse || 0).toFixed(2).replace('.', ',');
-    if (loanReturnInput) loanReturnInput.value = Number(s.loanReturn || 0).toFixed(2).replace('.', ',');
+    if (monthlyGoalInput && document.activeElement !== monthlyGoalInput) {
+        monthlyGoalInput.value = Number(s.goal || 0).toFixed(2).replace('.', ',');
+    }
+    renderIncomeEntries();
 }
 
 // Category Management
@@ -794,26 +979,23 @@ function setupEventListeners() {
 
     if (saveMonthSettingsBtn) {
         saveMonthSettingsBtn.addEventListener('click', () => {
-            const key = getMonthKey(currentDate);
-            monthlySettings[key] = {
-                goal: parseFloat(String(monthlyGoalInput.value || '0').replace(',', '.')),
-                salary: parseFloat(String(salaryInput.value || '0').replace(',', '.')),
-                otherIncome: parseFloat(String(otherIncomeInput.value || '0').replace(',', '.')),
-                cardReimburse: parseFloat(String(cardReimburseInput.value || '0').replace(',', '.')),
-                loanReturn: parseFloat(String(loanReturnInput.value || '0').replace(',', '.')),
-            };
+            const settings = ensureMonthSettings(getMonthKey(currentDate));
+            settings.goal = parseMoneyValue(monthlyGoalInput.value);
+            syncLegacyIncomeFields(settings);
             saveMonthlySettings();
             render();
-            alert('Configurações do mês salvas!');
+            alert('Meta do mês salva!');
         });
     }
 
-    [monthlyGoalInput, salaryInput, otherIncomeInput, cardReimburseInput, loanReturnInput].forEach(el => {
+    if (saveIncomeEntryBtn) saveIncomeEntryBtn.addEventListener('click', saveIncomeEntry);
+    if (cancelIncomeEditBtn) cancelIncomeEditBtn.addEventListener('click', resetIncomeForm);
+
+    [monthlyGoalInput, incomeAmountInput].forEach(el => {
         if (!el) return;
         el.addEventListener('blur', () => {
-            const v = String(el.value || '0').replace(',', '.');
-            const num = parseFloat(v);
-            el.value = isNaN(num) ? '0.00' : num.toFixed(2).replace('.', ',');
+            if (!el.value.trim()) return;
+            el.value = parseMoneyValue(el.value).toFixed(2).replace('.', ',');
         });
     });
 
@@ -991,6 +1173,7 @@ function refreshLockUI() {
     }
     if (addBtn) addBtn.classList.toggle('disabled', locked);
     if (saveMonthSettingsBtn) saveMonthSettingsBtn.disabled = locked;
+    if (saveIncomeEntryBtn) saveIncomeEntryBtn.disabled = locked;
     if (copyPrevMonthBtn) {
         if (locked) copyPrevMonthBtn.classList.add('hidden');
     }

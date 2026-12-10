@@ -1099,6 +1099,88 @@ input:checked+.slider:before {
     color: var(--primary-color);
 }
 
+/* Receitas detalhadas */
+.income-summary {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.2fr;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-lg) 0 var(--spacing-md);
+}
+
+.income-summary > div {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: var(--radius-md);
+    padding: 10px;
+    min-width: 0;
+}
+
+.income-summary span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.income-summary strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.income-subtitle {
+    margin: var(--spacing-md) 0 var(--spacing-sm);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.income-empty {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding: var(--spacing-sm) 0;
+}
+
+.income-entry-main {
+    min-width: 0;
+}
+
+.income-entry-name {
+    display: block;
+    font-weight: 700;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.income-entry-meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.income-entry-side {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-shrink: 0;
+}
+
+.income-entry-amount {
+    color: #059669;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.income-form {
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--border-color);
+}
+
 /* Settings List */
 .settings-list {
     list-style: none;
