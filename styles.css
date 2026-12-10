@@ -1122,7 +1122,7 @@ input:checked+.slider:before {
 .income-summary span {
     display: block;
     color: var(--text-secondary);
-    font-size: calc(0.72rem - 2px);
+    font-size: 0.72rem;
     font-weight: 600;
     line-height: 1.25;
 }
@@ -1131,7 +1131,7 @@ input:checked+.slider:before {
     display: block;
     margin-top: 4px;
     color: var(--text-primary);
-    font-size: calc(0.95rem - 2px);
+    font-size: 0.95rem;
     white-space: nowrap;
 }
 
