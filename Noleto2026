@@ -1653,7 +1653,7 @@
       "description": "PRESENTE HEVELLYN 2/3",
       "amount": 88,
       "day": 10,
-      "category": "Moradia",
+      "category": "Outros",
       "paid": true
     },
     {
@@ -1852,5 +1852,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-10T17:58:19.973Z"
+  "backupDate": "2026-12-10T19:07:05.774Z"
 }
