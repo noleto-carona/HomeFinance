@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Controle Financeiro</title>
-    <link rel="stylesheet" href="styles.css?v=2.7">
+    <link rel="stylesheet" href="styles.css?v=2.8">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="manifest" href="manifest.json">
@@ -120,6 +120,7 @@
                 <div class="scope-selector">
                     <button class="scope-btn active" data-scope="monthly">Mensal</button>
                     <button class="scope-btn" data-scope="annual">Anual</button>
+                    <button id="download-pdf-btn" class="scope-btn download-pdf-btn"><i class="fas fa-download"></i> Baixar</button>
                 </div>
             </div>
 
@@ -450,7 +451,8 @@
     </div>
 
     <script src="profiles.js"></script>
-    <script src="script.js?v=3.0"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js?v=3.1"></script>
 </body>
 
 </html>

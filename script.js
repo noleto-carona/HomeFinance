@@ -50,7 +50,7 @@ const dashboardTitleEl = document.getElementById('dashboard-chart-title');
 const dashboardTotalValueEl = document.getElementById('dashboard-total-value');
 const dashboardDeficitValueEl = document.getElementById('dashboard-deficit-value');
 const deficitTrendEl = document.getElementById('deficit-trend');
-const scopeBtns = document.querySelectorAll('.scope-btn');
+const scopeBtns = document.querySelectorAll('.scope-btn[data-scope]');
 
 // Settings Elements
 const settingsCategoryListEl = document.getElementById('settings-category-list');
@@ -535,6 +535,141 @@ function normalizeCategoryName(category) {
     if (name !== name.toUpperCase()) return name;
     return name.toLowerCase().replace(/(^|\s)(\S)/g, (match, space, letter) => space + letter.toUpperCase())
         .replace(/\b(De|Da|Do|Das|Dos)\b/g, word => word.toLowerCase());
+}
+
+function downloadDashboardPdf() {
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert('Não foi possível carregar o gerador de PDF. Confira a internet e tente de novo.');
+        return;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const annual = dashboardScope === 'annual';
+    const year = currentDate.getFullYear();
+    const monthKey = getMonthKey(currentDate);
+    const monthName = getMonthName(currentDate);
+    const period = annual ? `Ano de ${year}` : `${monthName.charAt(0).toUpperCase() + monthName.slice(1)} de ${year}`;
+    const list = annual
+        ? expenses.filter(e => parseInt(e.monthKey.split('-')[0]) === year)
+        : expenses.filter(e => e.monthKey === monthKey);
+    const incomeKeys = annual ? Array.from({ length: 12 }, (_, m) => `${year}-${m}`) : [monthKey];
+    const incomeEntries = incomeKeys.flatMap(key => getIncomeEntries(monthlySettings[key] || {}).map(entry => ({ ...entry, monthKey: key })));
+    const incomeTotal = incomeEntries.reduce((sum, e) => sum + e.receivedAmount, 0);
+    const incomePending = incomeEntries.reduce((sum, e) => sum + Math.max(0, e.expectedAmount - e.receivedAmount), 0);
+    const expenseTotal = list.reduce((sum, e) => sum + e.amount, 0);
+    const paidTotal = list.filter(e => e.paid).reduce((sum, e) => sum + e.amount, 0);
+    const balance = incomeTotal - expenseTotal;
+    const categories = {};
+    list.forEach(e => {
+        const cat = normalizeCategoryName(e.category);
+        categories[cat] = (categories[cat] || 0) + e.amount;
+    });
+    const sortedCategories = Object.entries(categories).sort(([, a], [, b]) => b - a);
+    const colors = [[79,70,229],[59,130,246],[236,72,153],[139,92,246],[16,185,129],[239,68,68],[100,116,139],[245,158,11]];
+    let y = 0;
+    const ensureSpace = height => {
+        if (y + height > 282) { doc.addPage(); y = 16; }
+    };
+    const section = title => {
+        ensureSpace(14);
+        doc.setFillColor(79, 70, 229);
+        doc.roundedRect(14, y, 182, 9, 2, 2, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text(title, 18, y + 6.2);
+        y += 14;
+        doc.setTextColor(30, 41, 59);
+    };
+    const row = (left, right, bold = false) => {
+        ensureSpace(7);
+        doc.setFont('helvetica', bold ? 'bold' : 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(30, 41, 59);
+        doc.text(String(left).slice(0, 72), 16, y);
+        doc.text(String(right), 194, y, { align: 'right' });
+        y += 6;
+    };
+
+    doc.setFillColor(79, 70, 229);
+    doc.rect(0, 0, 210, 38, 'F');
+    doc.setFillColor(59, 130, 246);
+    doc.rect(140, 0, 70, 38, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(22);
+    doc.text('Controle Financeiro', 14, 16);
+    doc.setFontSize(13);
+    doc.text(`Relatório ${annual ? 'anual' : 'mensal'} — ${period}`, 14, 25);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.text(`Gerado em ${new Date().toLocaleDateString('pt-BR')}`, 14, 32);
+    y = 48;
+
+    section('Resumo');
+    row('Receitas recebidas', formatCurrency(incomeTotal), true);
+    if (incomePending > 0) row('Falta receber', formatCurrency(incomePending));
+    row('Total de despesas', formatCurrency(expenseTotal), true);
+    row('Despesas pagas', formatCurrency(paidTotal));
+    row('Despesas pendentes', formatCurrency(expenseTotal - paidTotal));
+    ensureSpace(10);
+    doc.setFillColor(balance >= 0 ? 16 : 239, balance >= 0 ? 185 : 68, balance >= 0 ? 129 : 68);
+    doc.roundedRect(14, y - 4, 182, 10, 2, 2, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
+    doc.text(balance >= 0 ? 'Saldo do período' : 'Déficit do período', 18, y + 2.5);
+    doc.text(formatCurrency(balance), 192, y + 2.5, { align: 'right' });
+    y += 12;
+
+    section('Gastos por categoria');
+    sortedCategories.forEach(([name, value], index) => {
+        ensureSpace(11);
+        const percent = expenseTotal > 0 ? (value / expenseTotal) * 100 : 0;
+        row(name, `${formatCurrency(value)}  (${percent.toFixed(1).replace('.', ',')}%)`);
+        doc.setFillColor(226, 232, 240);
+        doc.roundedRect(16, y - 4, 178, 3, 1.5, 1.5, 'F');
+        const color = colors[index % colors.length];
+        doc.setFillColor(color[0], color[1], color[2]);
+        if (percent > 0) doc.roundedRect(16, y - 4, Math.max(3, 178 * percent / 100), 3, 1.5, 1.5, 'F');
+        y += 4;
+    });
+
+    section('Receitas detalhadas');
+    if (!incomeEntries.length) row('Nenhuma receita lançada', '');
+    incomeEntries.forEach(entry => {
+        const pending = Math.max(0, entry.expectedAmount - entry.receivedAmount);
+        const monthLabel = annual ? ` (${getMonthName(new Date(year, parseInt(entry.monthKey.split('-')[1]), 1))})` : '';
+        row(`${entry.name}${monthLabel} — ${entry.type}${entry.note ? ' • ' + entry.note : ''}`, formatCurrency(entry.receivedAmount));
+        if (pending > 0) row(`   Esperado ${formatCurrency(entry.expectedAmount)} • Falta ${formatCurrency(pending)}`, '');
+    });
+
+    section('Despesas detalhadas');
+    const sortedExpenses = [...list].sort((a, b) => String(a.monthKey).localeCompare(String(b.monthKey)) || (a.day || 0) - (b.day || 0));
+    if (!sortedExpenses.length) row('Nenhuma despesa lançada', '');
+    sortedExpenses.forEach(e => {
+        const monthLabel = annual ? `${getMonthName(new Date(year, parseInt(e.monthKey.split('-')[1]), 1))} • ` : '';
+        row(`${monthLabel}Dia ${e.day || '-'} — ${e.description} (${normalizeCategoryName(e.category)}) ${e.paid ? '• Pago' : '• Pendente'}`, formatCurrency(e.amount));
+    });
+
+    section(`Tendência de ${year} mês a mês`);
+    const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    for (let m = 0; m < 12; m++) {
+        const key = `${year}-${m}`;
+        const net = computeIncomeForMonthKey(key) - computeMonthlyExpensesTotal(key);
+        ensureSpace(7);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(30, 41, 59);
+        doc.text(monthNames[m], 16, y);
+        doc.setTextColor(net >= 0 ? 5 : 220, net >= 0 ? 150 : 38, net >= 0 ? 105 : 38);
+        doc.setFont('helvetica', 'bold');
+        doc.text(formatCurrency(net), 194, y, { align: 'right' });
+        y += 6;
+    }
+
+    const filePeriod = annual ? String(year) : `${year}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`;
+    doc.save(`HomeFinance-${annual ? 'anual' : 'mensal'}-${filePeriod}.pdf`);
 }
 
 function renderDashboard(monthlyList) {
@@ -1091,6 +1226,8 @@ function setupEventListeners() {
             render();
         });
     });
+    const downloadPdfBtn = document.getElementById('download-pdf-btn');
+    if (downloadPdfBtn) downloadPdfBtn.addEventListener('click', downloadDashboardPdf);
 
     const accordionToggles = document.querySelectorAll('.accordion-toggle');
     accordionToggles.forEach(btn => {

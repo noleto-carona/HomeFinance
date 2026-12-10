@@ -964,6 +964,8 @@ input:checked+.slider:before {
     transition: all 0.2s;
 }
 
+.download-pdf-btn { color: white; background: var(--primary-color); }
+
 .scope-btn.active {
     background: white;
     color: var(--primary-color);
