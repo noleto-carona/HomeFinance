@@ -1697,64 +1697,379 @@
       "goal": 6000,
       "salary": 7555,
       "otherIncome": 5322.76,
-      "cardReimburse": 65,
-      "loanReturn": 0
+      "cardReimburse": 0,
+      "loanReturn": 65,
+      "incomeEntries": [
+        {
+          "id": "legacy-salary",
+          "name": "Salário",
+          "type": "Salário",
+          "amount": 7555,
+          "expectedAmount": 7555,
+          "receivedAmount": 7555,
+          "note": ""
+        },
+        {
+          "id": "legacy-other-income",
+          "name": "Outras receitas",
+          "type": "Outra receita",
+          "amount": 5322.76,
+          "expectedAmount": 5322.76,
+          "receivedAmount": 5322.76,
+          "note": ""
+        },
+        {
+          "id": "legacy-card-reimburse",
+          "name": "Devolução de cartão",
+          "type": "Devolução",
+          "amount": 65,
+          "expectedAmount": 65,
+          "receivedAmount": 65,
+          "note": "Cartão"
+        }
+      ]
     },
     "2026-3": {
       "goal": 6000,
       "salary": 6514,
       "otherIncome": 150,
-      "cardReimburse": 450,
-      "loanReturn": 55
+      "cardReimburse": 0,
+      "loanReturn": 505,
+      "incomeEntries": [
+        {
+          "id": "legacy-salary",
+          "name": "Salário",
+          "type": "Salário",
+          "amount": 6514,
+          "expectedAmount": 6514,
+          "receivedAmount": 6514,
+          "note": ""
+        },
+        {
+          "id": "legacy-other-income",
+          "name": "Outras receitas",
+          "type": "Outra receita",
+          "amount": 150,
+          "expectedAmount": 150,
+          "receivedAmount": 150,
+          "note": ""
+        },
+        {
+          "id": "legacy-card-reimburse",
+          "name": "Devolução de cartão",
+          "type": "Devolução",
+          "amount": 450,
+          "expectedAmount": 450,
+          "receivedAmount": 450,
+          "note": "Cartão"
+        },
+        {
+          "id": "legacy-loan-return",
+          "name": "Devolução de empréstimos",
+          "type": "Devolução",
+          "amount": 55,
+          "expectedAmount": 55,
+          "receivedAmount": 55,
+          "note": "Empréstimos"
+        }
+      ]
     },
     "2026-4": {
       "goal": 6000,
       "salary": 6462,
       "otherIncome": 0,
-      "cardReimburse": 1551.34,
-      "loanReturn": 500
+      "cardReimburse": 0,
+      "loanReturn": 2051.34,
+      "incomeEntries": [
+        {
+          "id": "legacy-salary",
+          "name": "Salário",
+          "type": "Salário",
+          "amount": 6462,
+          "expectedAmount": 6462,
+          "receivedAmount": 6462,
+          "note": ""
+        },
+        {
+          "id": "legacy-card-reimburse",
+          "name": "Devolução de cartão",
+          "type": "Devolução",
+          "amount": 1551.34,
+          "expectedAmount": 1551.34,
+          "receivedAmount": 1551.34,
+          "note": "Cartão"
+        },
+        {
+          "id": "legacy-loan-return",
+          "name": "Devolução de empréstimos",
+          "type": "Devolução",
+          "amount": 500,
+          "expectedAmount": 500,
+          "receivedAmount": 500,
+          "note": "Empréstimos"
+        }
+      ]
     },
     "2026-5": {
       "goal": 6000,
       "salary": 7032,
       "otherIncome": 760,
-      "cardReimburse": 664.2,
-      "loanReturn": 730
+      "cardReimburse": 0,
+      "loanReturn": 1394.2,
+      "incomeEntries": [
+        {
+          "id": "legacy-salary",
+          "name": "Salário",
+          "type": "Salário",
+          "amount": 7032,
+          "expectedAmount": 7032,
+          "receivedAmount": 7032,
+          "note": ""
+        },
+        {
+          "id": "legacy-other-income",
+          "name": "Outras receitas",
+          "type": "Outra receita",
+          "amount": 760,
+          "expectedAmount": 760,
+          "receivedAmount": 760,
+          "note": ""
+        },
+        {
+          "id": "legacy-card-reimburse",
+          "name": "Devolução de cartão",
+          "type": "Devolução",
+          "amount": 664.2,
+          "expectedAmount": 664.2,
+          "receivedAmount": 664.2,
+          "note": "Cartão"
+        },
+        {
+          "id": "legacy-loan-return",
+          "name": "Devolução de empréstimos",
+          "type": "Devolução",
+          "amount": 730,
+          "expectedAmount": 730,
+          "receivedAmount": 730,
+          "note": "Empréstimos"
+        }
+      ]
     },
     "2026-6": {
       "goal": 6000,
       "salary": 7348.44,
       "otherIncome": 1550,
-      "cardReimburse": 685,
-      "loanReturn": 646
+      "cardReimburse": 0,
+      "loanReturn": 1331,
+      "incomeEntries": [
+        {
+          "id": "legacy-salary",
+          "name": "Salário",
+          "type": "Salário",
+          "amount": 7348.44,
+          "expectedAmount": 7348.44,
+          "receivedAmount": 7348.44,
+          "note": ""
+        },
+        {
+          "id": "legacy-other-income",
+          "name": "Outras receitas",
+          "type": "Outra receita",
+          "amount": 1550,
+          "expectedAmount": 1550,
+          "receivedAmount": 1550,
+          "note": ""
+        },
+        {
+          "id": "legacy-card-reimburse",
+          "name": "Devolução de cartão",
+          "type": "Devolução",
+          "amount": 685,
+          "expectedAmount": 685,
+          "receivedAmount": 685,
+          "note": "Cartão"
+        },
+        {
+          "id": "legacy-loan-return",
+          "name": "Devolução de empréstimos",
+          "type": "Devolução",
+          "amount": 646,
+          "expectedAmount": 646,
+          "receivedAmount": 646,
+          "note": "Empréstimos"
+        }
+      ]
     },
     "2026-7": {
       "goal": 6000,
       "salary": 9000,
       "otherIncome": 1300,
-      "cardReimburse": 496,
-      "loanReturn": 0
+      "cardReimburse": 0,
+      "loanReturn": 496,
+      "incomeEntries": [
+        {
+          "id": "legacy-salary",
+          "name": "Salário",
+          "type": "Salário",
+          "amount": 9000,
+          "expectedAmount": 9000,
+          "receivedAmount": 9000,
+          "note": ""
+        },
+        {
+          "id": "legacy-other-income",
+          "name": "Outras receitas",
+          "type": "Outra receita",
+          "amount": 1300,
+          "expectedAmount": 1300,
+          "receivedAmount": 1300,
+          "note": ""
+        },
+        {
+          "id": "legacy-card-reimburse",
+          "name": "Devolução de cartão",
+          "type": "Devolução",
+          "amount": 496,
+          "expectedAmount": 496,
+          "receivedAmount": 496,
+          "note": "Cartão"
+        }
+      ]
     },
     "2026-8": {
       "goal": 6000,
       "salary": 6812,
       "otherIncome": 900,
-      "cardReimburse": 496,
-      "loanReturn": 153
+      "cardReimburse": 0,
+      "loanReturn": 649,
+      "incomeEntries": [
+        {
+          "id": "legacy-salary",
+          "name": "Salário",
+          "type": "Salário",
+          "amount": 6812,
+          "expectedAmount": 6812,
+          "receivedAmount": 6812,
+          "note": ""
+        },
+        {
+          "id": "legacy-other-income",
+          "name": "Outras receitas",
+          "type": "Outra receita",
+          "amount": 900,
+          "expectedAmount": 900,
+          "receivedAmount": 900,
+          "note": ""
+        },
+        {
+          "id": "legacy-card-reimburse",
+          "name": "Devolução de cartão",
+          "type": "Devolução",
+          "amount": 496,
+          "expectedAmount": 496,
+          "receivedAmount": 496,
+          "note": "Cartão"
+        },
+        {
+          "id": "legacy-loan-return",
+          "name": "Devolução de empréstimos",
+          "type": "Devolução",
+          "amount": 153,
+          "expectedAmount": 153,
+          "receivedAmount": 153,
+          "note": "Empréstimos"
+        }
+      ]
     },
     "2026-9": {
       "goal": 6000,
       "salary": 7873.57,
       "otherIncome": 1170,
-      "cardReimburse": 315,
-      "loanReturn": 150
+      "cardReimburse": 0,
+      "loanReturn": 465,
+      "incomeEntries": [
+        {
+          "id": "legacy-salary",
+          "name": "Salário",
+          "type": "Salário",
+          "amount": 7873.57,
+          "expectedAmount": 7873.57,
+          "receivedAmount": 7873.57,
+          "note": ""
+        },
+        {
+          "id": "legacy-other-income",
+          "name": "Outras receitas",
+          "type": "Outra receita",
+          "amount": 1170,
+          "expectedAmount": 1170,
+          "receivedAmount": 1170,
+          "note": ""
+        },
+        {
+          "id": "legacy-card-reimburse",
+          "name": "Devolução de cartão",
+          "type": "Devolução",
+          "amount": 315,
+          "expectedAmount": 315,
+          "receivedAmount": 315,
+          "note": "Cartão"
+        },
+        {
+          "id": "legacy-loan-return",
+          "name": "Devolução de empréstimos",
+          "type": "Devolução",
+          "amount": 150,
+          "expectedAmount": 150,
+          "receivedAmount": 150,
+          "note": "Empréstimos"
+        }
+      ]
     },
     "2026-10": {
       "goal": 6000,
       "salary": 8600,
       "otherIncome": 1165,
-      "cardReimburse": 800,
-      "loanReturn": 150
+      "cardReimburse": 0,
+      "loanReturn": 950,
+      "incomeEntries": [
+        {
+          "id": "legacy-salary",
+          "name": "Salário",
+          "type": "Salário",
+          "amount": 8600,
+          "expectedAmount": 8600,
+          "receivedAmount": 8600,
+          "note": ""
+        },
+        {
+          "id": "legacy-other-income",
+          "name": "Outras receitas",
+          "type": "Outra receita",
+          "amount": 1165,
+          "expectedAmount": 1165,
+          "receivedAmount": 1165,
+          "note": ""
+        },
+        {
+          "id": "legacy-card-reimburse",
+          "name": "Devolução de cartão",
+          "type": "Devolução",
+          "amount": 800,
+          "expectedAmount": 800,
+          "receivedAmount": 800,
+          "note": "Cartão"
+        },
+        {
+          "id": "legacy-loan-return",
+          "name": "Devolução de empréstimos",
+          "type": "Devolução",
+          "amount": 150,
+          "expectedAmount": 150,
+          "receivedAmount": 150,
+          "note": "Empréstimos"
+        }
+      ]
     },
     "2026-11": {
       "goal": 6000,
@@ -1844,7 +2159,7 @@
   "monthLocks": {
     "2026-0": true,
     "2026-1": true,
-    "2026-2": true,
+    "2026-2": false,
     "2026-3": true,
     "2026-4": false,
     "2026-5": true,
@@ -1852,5 +2167,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-10T19:07:05.774Z"
+  "backupDate": "2026-12-10T19:21:21.351Z"
 }
