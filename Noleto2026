@@ -1761,7 +1761,7 @@
       "salary": 7480,
       "otherIncome": 1760,
       "cardReimburse": 0,
-      "loanReturn": 1211,
+      "loanReturn": 1218,
       "incomeEntries": [
         {
           "id": "legacy-salary",
@@ -1790,6 +1790,13 @@
           "type": "Devolução",
           "amount": 150,
           "note": "Empréstimos"
+        },
+        {
+          "id": 1796923892046,
+          "name": "IrisCake",
+          "type": "Devolução",
+          "amount": 7,
+          "note": ""
         }
       ]
     }
@@ -1805,5 +1812,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-10T17:30:46.388Z"
+  "backupDate": "2026-12-10T17:31:33.579Z"
 }
