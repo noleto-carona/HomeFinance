@@ -1144,7 +1144,7 @@ function setupEventListeners() {
         const id = document.getElementById('expense-id').value;
         if (!id) return;
 
-        if (confirm('Tem certeza que deseja excluir esta despesa?')) {
+        showCustomModal('Excluir despesa', 'Tem certeza que deseja excluir esta despesa?', () => {
             const index = expenses.findIndex(e => e.id == id);
             if (index !== -1) {
                 expenses.splice(index, 1);
@@ -1152,7 +1152,7 @@ function setupEventListeners() {
                 render();
                 closeModal();
             }
-        }
+        }, true);
     };
 
     currentMonthDisplay.setAttribute('title', 'Voltar para o mês atual');
