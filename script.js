@@ -271,7 +271,7 @@ function renderDeficitTrend(year) {
         percent.className = `trend-percent ${state}`;
         percent.textContent = magnitude === 0
             ? '0%'
-            : `${v > 0 ? '+' : '-'}${Math.round((magnitude / max) * 100)}%`;
+            : `${Math.round((magnitude / max) * 100)}%`;
         const bar = document.createElement('div');
         bar.className = 'trend-bar';
         const fill = document.createElement('div');
