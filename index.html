@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Controle Financeiro</title>
-    <link rel="stylesheet" href="styles.css?v=2.5">
+    <link rel="stylesheet" href="styles.css?v=2.6">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="manifest" href="manifest.json">
@@ -284,6 +284,7 @@
                                 <strong id="income-extra-value">R$ 0,00</strong>
                             </div>
                         </div>
+                        <p id="income-pending-value" class="income-pending hidden"></p>
 
                         <h4 class="income-subtitle">De onde veio o dinheiro</h4>
                         <ul id="income-entry-list" class="settings-list"></ul>
@@ -307,9 +308,13 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="income-amount-input">Valor</label>
-                                    <input type="text" id="income-amount-input" inputmode="decimal" placeholder="0,00">
+                                    <label for="income-expected-input">Valor esperado</label>
+                                    <input type="text" id="income-expected-input" inputmode="decimal" placeholder="0,00">
                                 </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="income-received-input">Valor recebido</label>
+                                <input type="text" id="income-received-input" inputmode="decimal" placeholder="Em branco = recebeu tudo">
                             </div>
                             <div class="form-group">
                                 <label for="income-note-input">Referente a (opcional)</label>
@@ -445,7 +450,7 @@
     </div>
 
     <script src="profiles.js"></script>
-    <script src="script.js?v=2.5"></script>
+    <script src="script.js?v=2.6"></script>
 </body>
 
 </html>

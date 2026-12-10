@@ -1135,6 +1135,26 @@ input:checked+.slider:before {
     white-space: nowrap;
 }
 
+.income-pending {
+    color: #d97706;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin: 0 0 var(--spacing-sm);
+}
+
+.income-carry-btn {
+    display: block;
+    margin-top: 6px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+}
+
 .income-subtitle {
     margin: var(--spacing-md) 0 var(--spacing-sm);
     color: var(--text-primary);

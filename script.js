@@ -64,7 +64,9 @@ const incomeSalaryValueEl = document.getElementById('income-salary-value');
 const incomeExtraValueEl = document.getElementById('income-extra-value');
 const incomeNameInput = document.getElementById('income-name-input');
 const incomeTypeInput = document.getElementById('income-type-input');
-const incomeAmountInput = document.getElementById('income-amount-input');
+const incomeExpectedInput = document.getElementById('income-expected-input');
+const incomeReceivedInput = document.getElementById('income-received-input');
+const incomePendingValueEl = document.getElementById('income-pending-value');
 const incomeNoteInput = document.getElementById('income-note-input');
 const incomeFormTitleEl = document.getElementById('income-form-title');
 const saveIncomeEntryBtn = document.getElementById('save-income-entry-btn');
@@ -167,7 +169,7 @@ function legacyIncomeEntries(settings) {
     const entries = [];
     const add = (id, name, type, amount, note = '') => {
         const value = Number(amount) || 0;
-        if (value !== 0) entries.push({ id, name, type, amount: value, note });
+        if (value !== 0) entries.push({ id, name, type, amount: value, expectedAmount: value, receivedAmount: value, note });
     };
     add('legacy-salary', 'Salário', 'Salário', settings.salary);
     add('legacy-other-income', 'Outras receitas', 'Outra receita', settings.otherIncome);
@@ -179,13 +181,21 @@ function legacyIncomeEntries(settings) {
 function getIncomeEntries(settings) {
     if (!settings) return [];
     if (Array.isArray(settings.incomeEntries)) {
-        return settings.incomeEntries.map(entry => ({
-            id: entry.id,
-            name: entry.name || 'Receita',
-            type: entry.type || 'Outra receita',
-            amount: Number(entry.amount) || 0,
-            note: entry.note || ''
-        }));
+        return settings.incomeEntries.map(entry => {
+            const expectedAmount = Number(entry.expectedAmount ?? entry.amount) || 0;
+            const receivedAmount = Number(entry.receivedAmount ?? entry.amount) || 0;
+            return {
+                id: entry.id,
+                name: entry.name || 'Receita',
+                type: entry.type || 'Outra receita',
+                amount: receivedAmount,
+                expectedAmount,
+                receivedAmount,
+                note: entry.note || '',
+                carriedToMonthKey: entry.carriedToMonthKey || '',
+                carriedEntryId: entry.carriedEntryId || ''
+            };
+        });
     }
     return legacyIncomeEntries(settings);
 }
@@ -193,12 +203,12 @@ function getIncomeEntries(settings) {
 function syncLegacyIncomeFields(settings) {
     const entries = getIncomeEntries(settings);
     settings.incomeEntries = entries;
-    settings.salary = entries.filter(e => e.type === 'Salário').reduce((sum, e) => sum + e.amount, 0);
-    settings.loanReturn = entries.filter(e => e.type === 'Devolução').reduce((sum, e) => sum + e.amount, 0);
+    settings.salary = entries.filter(e => e.type === 'Salário').reduce((sum, e) => sum + e.receivedAmount, 0);
+    settings.loanReturn = entries.filter(e => e.type === 'Devolução').reduce((sum, e) => sum + e.receivedAmount, 0);
     settings.cardReimburse = 0;
     settings.otherIncome = entries
         .filter(e => e.type !== 'Salário' && e.type !== 'Devolução')
-        .reduce((sum, e) => sum + e.amount, 0);
+        .reduce((sum, e) => sum + e.receivedAmount, 0);
     return settings;
 }
 
@@ -214,7 +224,7 @@ function ensureMonthSettings(key) {
 
 function computeIncomeForMonthKey(key) {
     const s = monthlySettings[key] || {};
-    return getIncomeEntries(s).reduce((sum, entry) => sum + entry.amount, 0);
+    return getIncomeEntries(s).reduce((sum, entry) => sum + entry.receivedAmount, 0);
 }
 
 function computeMonthlyExpensesTotal(key) {
@@ -606,26 +616,40 @@ function renderIncomeEntries() {
     const key = getMonthKey(currentDate);
     const settings = ensureMonthSettings(key);
     const entries = getIncomeEntries(settings);
-    const total = entries.reduce((sum, entry) => sum + entry.amount, 0);
-    const salaryTotal = entries.filter(e => e.type === 'Salário').reduce((sum, e) => sum + e.amount, 0);
+    const total = entries.reduce((sum, entry) => sum + entry.receivedAmount, 0);
+    const pendingTotal = entries.reduce((sum, entry) => sum + Math.max(0, entry.expectedAmount - entry.receivedAmount), 0);
+    const salaryTotal = entries.filter(e => e.type === 'Salário').reduce((sum, e) => sum + e.receivedAmount, 0);
 
     if (incomeTotalValueEl) incomeTotalValueEl.textContent = formatCurrency(total);
     if (incomeSalaryValueEl) incomeSalaryValueEl.textContent = formatCurrency(salaryTotal);
     if (incomeExtraValueEl) incomeExtraValueEl.textContent = formatCurrency(total - salaryTotal);
     if (incomeEmptyEl) incomeEmptyEl.classList.toggle('hidden', entries.length > 0);
+    if (incomePendingValueEl) {
+        incomePendingValueEl.textContent = pendingTotal > 0 ? `Falta receber: ${formatCurrency(pendingTotal)}` : '';
+        incomePendingValueEl.classList.toggle('hidden', pendingTotal <= 0);
+    }
 
     incomeEntryListEl.innerHTML = '';
     entries.forEach(entry => {
         const li = document.createElement('li');
         li.className = 'settings-item';
+        const pending = Math.max(0, entry.expectedAmount - entry.receivedAmount);
         const meta = [entry.type, entry.note].filter(Boolean).join(' • ');
+        const pendingMeta = pending > 0 ? `Esperado ${formatCurrency(entry.expectedAmount)} • Falta ${formatCurrency(pending)}` : '';
+        const carryButton = pending > 0
+            ? (entry.carriedToMonthKey
+                ? '<span class="income-entry-meta">Diferença já lançada no mês seguinte</span>'
+                : `<button class="income-carry-btn" data-id="${escapeHtml(entry.id)}">Lançar diferença no mês seguinte →</button>`)
+            : '';
         li.innerHTML = `
             <div class="income-entry-main">
                 <span class="income-entry-name">${escapeHtml(entry.name)}</span>
                 <span class="income-entry-meta">${escapeHtml(meta)}</span>
+                ${pendingMeta ? `<span class="income-entry-meta">${escapeHtml(pendingMeta)}</span>` : ''}
+                ${carryButton}
             </div>
             <div class="income-entry-side">
-                <span class="income-entry-amount">${formatCurrency(entry.amount)}</span>
+                <span class="income-entry-amount">${formatCurrency(entry.receivedAmount)}</span>
                 <div class="settings-actions">
                     <button class="icon-btn edit-income-btn" data-id="${escapeHtml(entry.id)}" title="Editar receita"><i class="fas fa-edit"></i></button>
                     <button class="icon-btn del-income-btn" data-id="${escapeHtml(entry.id)}" title="Excluir receita"><i class="fas fa-trash"></i></button>
@@ -641,13 +665,17 @@ function renderIncomeEntries() {
     incomeEntryListEl.querySelectorAll('.del-income-btn').forEach(btn => {
         btn.onclick = () => deleteIncomeEntry(btn.dataset.id);
     });
+    incomeEntryListEl.querySelectorAll('.income-carry-btn').forEach(btn => {
+        btn.onclick = () => carryIncomeDifference(btn.dataset.id);
+    });
 }
 
 function resetIncomeForm() {
     editingIncomeEntryId = null;
     if (incomeNameInput) incomeNameInput.value = '';
     if (incomeTypeInput) incomeTypeInput.value = 'Salário';
-    if (incomeAmountInput) incomeAmountInput.value = '';
+    if (incomeExpectedInput) incomeExpectedInput.value = '';
+    if (incomeReceivedInput) incomeReceivedInput.value = '';
     if (incomeNoteInput) incomeNoteInput.value = '';
     if (incomeFormTitleEl) incomeFormTitleEl.textContent = 'Adicionar receita';
     if (saveIncomeEntryBtn) saveIncomeEntryBtn.textContent = 'Adicionar receita';
@@ -661,7 +689,8 @@ function editIncomeEntry(id) {
     editingIncomeEntryId = entry.id;
     incomeNameInput.value = entry.name;
     incomeTypeInput.value = entry.type;
-    incomeAmountInput.value = Number(entry.amount || 0).toFixed(2).replace('.', ',');
+    incomeExpectedInput.value = Number(entry.expectedAmount || 0).toFixed(2).replace('.', ',');
+    incomeReceivedInput.value = Number(entry.receivedAmount || 0).toFixed(2).replace('.', ',');
     incomeNoteInput.value = entry.note || '';
     incomeFormTitleEl.textContent = 'Editar receita';
     saveIncomeEntryBtn.textContent = 'Salvar receita';
@@ -672,7 +701,7 @@ function editIncomeEntry(id) {
 function deleteIncomeEntry(id) {
     const settings = ensureMonthSettings(getMonthKey(currentDate));
     const entry = getIncomeEntries(settings).find(item => String(item.id) === String(id));
-    if (!entry || !confirm(`Excluir a receita "${entry.name}" de ${formatCurrency(entry.amount)}?`)) return;
+    if (!entry || !confirm(`Excluir a receita "${entry.name}" de ${formatCurrency(entry.receivedAmount)}?`)) return;
     settings.incomeEntries = getIncomeEntries(settings).filter(item => String(item.id) !== String(id));
     syncLegacyIncomeFields(settings);
     if (String(editingIncomeEntryId) === String(id)) resetIncomeForm();
@@ -682,26 +711,37 @@ function deleteIncomeEntry(id) {
 
 function saveIncomeEntry() {
     const name = incomeNameInput.value.trim();
-    const amount = parseMoneyValue(incomeAmountInput.value);
+    const expectedAmount = parseMoneyValue(incomeExpectedInput.value);
+    const receivedAmount = incomeReceivedInput.value.trim() ? parseMoneyValue(incomeReceivedInput.value) : expectedAmount;
     if (!name) {
         alert('Informe o nome ou a origem da receita.');
         incomeNameInput.focus();
         return;
     }
-    if (amount <= 0) {
-        alert('Informe um valor maior que zero.');
-        incomeAmountInput.focus();
+    if (expectedAmount <= 0) {
+        alert('Informe o valor esperado.');
+        incomeExpectedInput.focus();
+        return;
+    }
+    if (receivedAmount < 0 || receivedAmount > expectedAmount) {
+        alert('O valor recebido deve estar entre zero e o valor esperado.');
+        incomeReceivedInput.focus();
         return;
     }
 
     const settings = ensureMonthSettings(getMonthKey(currentDate));
     const entries = getIncomeEntries(settings);
+    const previous = entries.find(item => String(item.id) === String(editingIncomeEntryId));
     const entry = {
         id: editingIncomeEntryId || Date.now(),
         name,
         type: incomeTypeInput.value,
-        amount,
-        note: incomeNoteInput.value.trim()
+        amount: receivedAmount,
+        expectedAmount,
+        receivedAmount,
+        note: incomeNoteInput.value.trim(),
+        carriedToMonthKey: previous ? previous.carriedToMonthKey : '',
+        carriedEntryId: previous ? previous.carriedEntryId : ''
     };
     const index = entries.findIndex(item => String(item.id) === String(entry.id));
     if (index >= 0) entries[index] = entry;
@@ -712,6 +752,42 @@ function saveIncomeEntry() {
     resetIncomeForm();
     saveMonthlySettings();
     render();
+}
+
+function carryIncomeDifference(id) {
+    const settings = ensureMonthSettings(getMonthKey(currentDate));
+    const entries = getIncomeEntries(settings);
+    const entry = entries.find(item => String(item.id) === String(id));
+    if (!entry) return;
+    const pending = Math.max(0, entry.expectedAmount - entry.receivedAmount);
+    if (pending <= 0 || entry.carriedToMonthKey) return;
+
+    const nextDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+    const nextKey = getMonthKey(nextDate);
+    const nextSettings = ensureMonthSettings(nextKey);
+    const nextEntries = getIncomeEntries(nextSettings);
+    const carriedEntry = {
+        id: Date.now(),
+        name: entry.name,
+        type: entry.type,
+        amount: 0,
+        expectedAmount: pending,
+        receivedAmount: 0,
+        note: [entry.note, `Diferença de ${getMonthName(currentDate)}`].filter(Boolean).join(' • '),
+        carriedToMonthKey: '',
+        carriedEntryId: ''
+    };
+    nextEntries.push(carriedEntry);
+    nextSettings.incomeEntries = nextEntries;
+    syncLegacyIncomeFields(nextSettings);
+
+    entry.carriedToMonthKey = nextKey;
+    entry.carriedEntryId = carriedEntry.id;
+    settings.incomeEntries = entries;
+    syncLegacyIncomeFields(settings);
+    saveMonthlySettings();
+    render();
+    alert(`Diferença de ${formatCurrency(pending)} lançada em ${getMonthName(nextDate)}.`);
 }
 
 function renderSettings() {
@@ -991,7 +1067,7 @@ function setupEventListeners() {
     if (saveIncomeEntryBtn) saveIncomeEntryBtn.addEventListener('click', saveIncomeEntry);
     if (cancelIncomeEditBtn) cancelIncomeEditBtn.addEventListener('click', resetIncomeForm);
 
-    [monthlyGoalInput, incomeAmountInput].forEach(el => {
+    [monthlyGoalInput, incomeExpectedInput, incomeReceivedInput].forEach(el => {
         if (!el) return;
         el.addEventListener('blur', () => {
             if (!el.value.trim()) return;
