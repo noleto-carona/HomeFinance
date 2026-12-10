@@ -1707,16 +1707,20 @@
           "amount": 7555,
           "expectedAmount": 7555,
           "receivedAmount": 7555,
-          "note": ""
+          "note": "",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         },
         {
           "id": "legacy-other-income",
-          "name": "Outras receitas",
+          "name": "FGTS Caixa Sem Justificativa",
           "type": "Outra receita",
           "amount": 5322.76,
           "expectedAmount": 5322.76,
           "receivedAmount": 5322.76,
-          "note": ""
+          "note": "",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         },
         {
           "id": "legacy-card-reimburse",
@@ -1725,7 +1729,9 @@
           "amount": 65,
           "expectedAmount": 65,
           "receivedAmount": 65,
-          "note": "Cartão"
+          "note": "Cartão",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         }
       ]
     },
@@ -2167,5 +2173,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-10T19:21:21.351Z"
+  "backupDate": "2026-12-10T19:21:55.232Z"
 }
