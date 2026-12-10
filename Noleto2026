@@ -1650,7 +1650,7 @@
     {
       "id": 1795912994171.6956,
       "monthKey": "2026-11",
-      "description": "RÉGIS NUBANK EMPRÉSTIMO",
+      "description": "TEVE 1760,00 DE 13°",
       "amount": 0,
       "day": 12,
       "category": "Moradia",
@@ -1767,9 +1767,9 @@
     },
     "2026-11": {
       "goal": 6000,
-      "salary": 0,
-      "otherIncome": 1100,
-      "cardReimburse": 530,
+      "salary": 7480,
+      "otherIncome": 1760,
+      "cardReimburse": 1815,
       "loanReturn": 150
     }
   },
@@ -1784,5 +1784,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-09T16:09:54.535Z"
+  "backupDate": "2026-12-10T16:20:06.328Z"
 }
