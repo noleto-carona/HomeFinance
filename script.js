@@ -20,6 +20,9 @@ let suppressAutoSync = false;
 let autoSyncInProgress = false;
 let autoSyncQueued = false;
 let autoUploadTimer = null;
+let syncActivityCount = 0;
+let syncHadError = false;
+let syncIndicatorTimer = null;
 
 // Elementos DOM
 const expenseListEl = document.getElementById('expense-list');
@@ -1095,8 +1098,41 @@ function normalizedDataSnapshot(data) {
     });
 }
 
+function setSyncIndicator(state, label) {
+    const indicator = document.getElementById('sync-indicator');
+    const labelEl = document.getElementById('sync-indicator-label');
+    if (!indicator || !labelEl) return;
+    clearTimeout(syncIndicatorTimer);
+    indicator.className = `sync-indicator visible ${state}`;
+    indicator.setAttribute('aria-hidden', 'false');
+    labelEl.textContent = label;
+    if (state !== 'syncing') {
+        syncIndicatorTimer = setTimeout(() => {
+            indicator.classList.remove('visible');
+            indicator.setAttribute('aria-hidden', 'true');
+        }, state === 'error' ? 5000 : 2500);
+    }
+}
+
+function beginSyncActivity() {
+    syncActivityCount++;
+    setSyncIndicator('syncing', 'Sincronizando...');
+}
+
+function endSyncActivity() {
+    syncActivityCount = Math.max(0, syncActivityCount - 1);
+    if (syncActivityCount > 0) return;
+    if (syncHadError) {
+        setSyncIndicator('error', 'Não sincronizou');
+    } else {
+        setSyncIndicator('success', 'Sincronizado ✓');
+    }
+    syncHadError = false;
+}
+
 function markLocalDataChanged() {
     if (suppressAutoSync || !hasGithubSyncConfig()) return;
+    setSyncIndicator('syncing', 'Sincronizando...');
     localStorage.setItem('githubLocalDirty', 'true');
     localStorage.setItem('githubLocalUpdatedAt', new Date().toISOString());
     scheduleAutoUpload();
@@ -1169,6 +1205,7 @@ async function autoSyncFromGithub() {
     }
 
     autoSyncInProgress = true;
+    beginSyncActivity();
     try {
         const remote = await fetchRemoteGithubData();
         const localDirty = localStorage.getItem('githubLocalDirty') === 'true';
@@ -1208,6 +1245,7 @@ async function autoSyncFromGithub() {
         showGithubStatus('Não foi possível sincronizar agora. Tentaremos de novo ao reabrir.', 'error');
     } finally {
         autoSyncInProgress = false;
+        endSyncActivity();
         if (autoSyncQueued) {
             autoSyncQueued = false;
             autoSyncFromGithub();
@@ -1233,6 +1271,7 @@ async function uploadToGithub(options = {}) {
         btn.disabled = true;
     }
     if (!options.skipAutoSyncLock) autoSyncInProgress = true;
+    beginSyncActivity();
 
     try {
         const remote = Object.prototype.hasOwnProperty.call(options, 'remote')
@@ -1304,6 +1343,7 @@ async function uploadToGithub(options = {}) {
         if (!automatic) showCustomModal('Erro', `Erro: ${error.message}`);
         return false;
     } finally {
+        endSyncActivity();
         if (!options.skipAutoSyncLock) {
             autoSyncInProgress = false;
             if (autoSyncQueued) {
@@ -1326,6 +1366,7 @@ async function downloadFromGithub(options = {}) {
     }
 
     const doDownload = async () => {
+        beginSyncActivity();
         const btn = document.getElementById('github-sync-download-btn');
         const originalText = btn ? btn.innerHTML : '';
         if (btn) {
@@ -1352,6 +1393,7 @@ async function downloadFromGithub(options = {}) {
             if (!automatic) showCustomModal('Erro', `Erro: ${error.message}`);
             return false;
         } finally {
+            endSyncActivity();
             if (btn) {
                 btn.innerHTML = originalText;
                 btn.disabled = false;
@@ -1371,6 +1413,13 @@ async function downloadFromGithub(options = {}) {
 }
 
 function showGithubStatus(msg, type) {
+    if (type === 'error') {
+        syncHadError = true;
+        if (syncActivityCount === 0) {
+            setSyncIndicator('error', 'Não sincronizou');
+            syncHadError = false;
+        }
+    }
     const el = document.getElementById('github-status');
     if (el) {
         el.textContent = msg;

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Controle Financeiro</title>
-    <link rel="stylesheet" href="styles.css?v=2.0">
+    <link rel="stylesheet" href="styles.css?v=2.1">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="manifest" href="manifest.json">
@@ -15,6 +15,10 @@
 </head>
 
 <body>
+    <div id="sync-indicator" class="sync-indicator" role="status" aria-live="polite" aria-hidden="true">
+        <div class="sync-indicator-bar"></div>
+        <span id="sync-indicator-label" class="sync-indicator-label">Sincronizando...</span>
+    </div>
     <div class="app-container">
         <!-- Navegação Inferior (Abas) -->
         <nav class="bottom-nav">
@@ -414,7 +418,7 @@
     </div>
 
     <script src="profiles.js"></script>
-    <script src="script.js?v=2.3"></script>
+    <script src="script.js?v=2.4"></script>
 </body>
 
 </html>

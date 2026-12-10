@@ -75,6 +75,75 @@ body {
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
 }
 
+/* Indicador de sincronização */
+.sync-indicator {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(600px, 100%);
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.sync-indicator.visible {
+    opacity: 1;
+}
+
+.sync-indicator-bar {
+    height: 3px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+    position: relative;
+}
+
+.sync-indicator-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 40%;
+    background: #38bdf8;
+    border-radius: 999px;
+}
+
+.sync-indicator.syncing .sync-indicator-bar::after {
+    animation: sync-indicator-slide 1.1s ease-in-out infinite;
+}
+
+.sync-indicator.success .sync-indicator-bar::after {
+    width: 100%;
+    background: #10b981;
+}
+
+.sync-indicator.error .sync-indicator-bar::after {
+    width: 100%;
+    background: #ef4444;
+}
+
+.sync-indicator-label {
+    display: block;
+    width: fit-content;
+    margin: 6px auto 0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.35;
+    box-shadow: var(--shadow-md);
+}
+
+@keyframes sync-indicator-slide {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(260%); }
+}
+
 /* Header Styles */
 .header {
     background: var(--primary-gradient);
