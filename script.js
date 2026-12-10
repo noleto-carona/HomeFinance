@@ -530,6 +530,13 @@ function renderSummary(list) {
     }
 }
 
+function normalizeCategoryName(category) {
+    const name = String(category || 'Outros').trim().replace(/\s+/g, ' ');
+    if (name !== name.toUpperCase()) return name;
+    return name.toLowerCase().replace(/(^|\s)(\S)/g, (match, space, letter) => space + letter.toUpperCase())
+        .replace(/\b(De|Da|Do|Das|Dos)\b/g, word => word.toLowerCase());
+}
+
 function renderDashboard(monthlyList) {
     let listToRender = monthlyList;
 
@@ -550,7 +557,7 @@ function renderDashboard(monthlyList) {
     let total = 0;
 
     listToRender.forEach(e => {
-        const cat = e.category || 'Outros';
+        const cat = normalizeCategoryName(e.category);
         categoriesSum[cat] = (categoriesSum[cat] || 0) + e.amount;
         total += e.amount;
     });
