@@ -60,7 +60,7 @@
       "description": "Claro / AUT",
       "amount": 134.16,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -213,7 +213,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 134.16,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -375,7 +375,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 134.16,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -528,7 +528,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 134.16,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -663,7 +663,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 134.16,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -789,7 +789,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 134.16,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -915,7 +915,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 134.16,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -1059,7 +1059,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 134.16,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -1185,7 +1185,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 140,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -1311,7 +1311,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 140,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -1383,7 +1383,7 @@
       "description": "Celular pai 2/5",
       "amount": 43,
       "day": 10,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -1437,7 +1437,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 140,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -1500,7 +1500,7 @@
       "description": "Celular pai 5/5",
       "amount": 66,
       "day": 10,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -1572,7 +1572,7 @@
       "description": "CLARO / DEB.AUTO",
       "amount": 140,
       "day": 12,
-      "category": "TELEFONIA",
+      "category": "Telefonia",
       "paid": true
     },
     {
@@ -1657,7 +1657,7 @@
     "Outros",
     "Alimentação",
     "Saúde",
-    "TELEFONIA",
+    "Telefonia",
     "INTERNET"
   ],
   "monthlySettings": {
@@ -2163,5 +2163,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-10T19:59:06.152Z"
+  "backupDate": "2026-12-11T00:58:20.564Z"
 }
