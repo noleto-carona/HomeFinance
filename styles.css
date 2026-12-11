@@ -1466,3 +1466,6 @@ input:checked+.slider:before {
 .dashboard-average-row { display: flex; justify-content: space-between; align-items: center; padding-top: var(--spacing-sm); }
 .dashboard-average-row span:first-child { font-weight: 600; color: var(--text-secondary); }
 .dashboard-average-row span:last-child { font-size: var(--font-lg); font-weight: 800; color: var(--primary-color); }
+
+.dashboard-average-row span.average-positive { color: #10b981; }
+.dashboard-average-row span.average-negative { color: #ef4444; }

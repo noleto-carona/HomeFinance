@@ -716,7 +716,10 @@ function renderDashboard(monthlyList) {
         }
         if (dashboardAverageIncomeValueEl) dashboardAverageIncomeValueEl.textContent = formatCurrency(incomeTotal / 12);
         if (dashboardAverageExpenseValueEl) dashboardAverageExpenseValueEl.textContent = formatCurrency(total / 12);
-        if (dashboardAverageWageValueEl) dashboardAverageWageValueEl.textContent = formatCurrency(salaryTotal / 12);
+        if (dashboardAverageWageValueEl) {
+            dashboardAverageWageValueEl.textContent = formatCurrency(salaryTotal / 12);
+            dashboardAverageWageValueEl.className = salaryTotal >= total ? 'average-positive' : 'average-negative';
+        }
     }
 
     if (dashboardDeficitValueEl) {

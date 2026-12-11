@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Controle Financeiro</title>
-    <link rel="stylesheet" href="styles.css?v=3.0">
+    <link rel="stylesheet" href="styles.css?v=3.1">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="manifest" href="manifest.json">
@@ -141,8 +141,8 @@
             </div>
             <details class="dashboard-averages hidden" id="dashboard-averages">
                 <summary>----------- Médias por Ano ---------</summary>
-                <div class="dashboard-average-row"><span>Média de Receitas:</span><span id="dashboard-average-income-value">R$ 0,00</span></div>
-                <div class="dashboard-average-row"><span>Média de Despesas:</span><span id="dashboard-average-expense-value">R$ 0,00</span></div>
+                <div class="dashboard-average-row"><span>Média de Receitas:</span><span id="dashboard-average-income-value" class="average-positive">R$ 0,00</span></div>
+                <div class="dashboard-average-row"><span>Média de Despesas:</span><span id="dashboard-average-expense-value" class="average-negative">R$ 0,00</span></div>
                 <div class="dashboard-average-row"><span>Média de Salários:</span><span id="dashboard-average-wage-value">R$ 0,00</span></div>
             </details>
             <div class="dashboard-section">
@@ -458,7 +458,7 @@
 
     <script src="profiles.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="script.js?v=3.7"></script>
+    <script src="script.js?v=3.8"></script>
 </body>
 
 </html>
