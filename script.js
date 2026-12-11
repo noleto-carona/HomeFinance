@@ -246,13 +246,13 @@ function computeCumulativeDeficit() {
 }
 
 function computeYearlyDeficit(year) {
-    let sum = 0;
+    let expensesTotal = 0, incomeTotal = 0;
     for (let m = 0; m < 12; m++) {
         const key = `${year}-${m}`;
-        const diff = computeMonthlyExpensesTotal(key) - computeIncomeForMonthKey(key);
-        if (diff > 0) sum += diff;
+        expensesTotal += computeMonthlyExpensesTotal(key);
+        incomeTotal += computeIncomeForMonthKey(key);
     }
-    return sum;
+    return Math.max(0, expensesTotal - incomeTotal);
 }
 
 function renderDeficitTrend(year) {
