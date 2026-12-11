@@ -738,17 +738,19 @@ function renderDashboard(monthlyList) {
     }
 
     if (dashboardDeficitValueEl) {
-        let deficit = 0;
+        let balance = 0;
         if (dashboardScope === 'annual') {
             const year = currentDate.getFullYear();
-            deficit = computeYearlyDeficit(year);
+            let incomeTotal = 0;
+            for (let m = 0; m < 12; m++) incomeTotal += computeIncomeForMonthKey(`${year}-${m}`);
+            balance = incomeTotal - total;
         } else {
-            const s = getSettingsForCurrentMonth();
-            const incomeTotal = computeIncomeForMonthKey(getMonthKey(currentDate));
-            deficit = Math.max(0, total - incomeTotal);
+            balance = computeIncomeForMonthKey(getMonthKey(currentDate)) - total;
         }
-        dashboardDeficitValueEl.textContent = deficit > 0 ? formatCurrency(-deficit) : formatCurrency(0);
-        dashboardDeficitValueEl.className = `card-value ${deficit > 0 ? 'value-negative' : 'value-positive'}`;
+        const labelEl = document.getElementById('dashboard-deficit-label');
+        if (labelEl) labelEl.textContent = balance >= 0 ? 'Superávit:' : 'Déficit:';
+        dashboardDeficitValueEl.textContent = formatCurrency(balance);
+        dashboardDeficitValueEl.className = `card-value ${balance >= 0 ? 'value-positive' : 'value-negative'}`;
     }
 
     renderDeficitTrend(currentDate.getFullYear());
