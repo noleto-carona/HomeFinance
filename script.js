@@ -239,10 +239,9 @@ function computeCumulativeDeficit() {
     const keys = new Set([...Object.keys(monthlySettings), ...expenses.map(e => e.monthKey)]);
     let sum = 0;
     keys.forEach(key => {
-        const diff = computeMonthlyExpensesTotal(key) - computeIncomeForMonthKey(key);
-        if (diff > 0) sum += diff;
+        sum += computeMonthlyExpensesTotal(key) - computeIncomeForMonthKey(key);
     });
-    return sum;
+    return Math.max(0, sum);
 }
 
 function computeYearlyDeficit(year) {
