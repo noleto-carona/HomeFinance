@@ -242,7 +242,7 @@ function computeCumulativeDeficit() {
         const key = `${year}-${m}`;
         sum += computeMonthlyExpensesTotal(key) - computeIncomeForMonthKey(key);
     }
-    return Math.max(0, sum);
+    return -sum;
 }
 
 function computeYearlyDeficit(year) {
@@ -529,8 +529,10 @@ function renderSummary(list) {
     }
     if (cumulativeDeficitEl) {
         const cumulative = computeCumulativeDeficit();
-        cumulativeDeficitEl.textContent = cumulative > 0 ? formatCurrency(-cumulative) : formatCurrency(0);
-        cumulativeDeficitEl.className = `card-value ${cumulative > 0 ? 'value-negative' : 'value-positive'}`;
+        const cumulativeLabelEl = document.getElementById('cumulative-label');
+        if (cumulativeLabelEl) cumulativeLabelEl.textContent = cumulative >= 0 ? 'Superávit Acumulado' : 'Prejuízo Acumulado';
+        cumulativeDeficitEl.textContent = formatCurrency(cumulative);
+        cumulativeDeficitEl.className = `card-value ${cumulative >= 0 ? 'value-positive' : 'value-negative'}`;
     }
 }
 
