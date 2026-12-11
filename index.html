@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Controle Financeiro</title>
-    <link rel="stylesheet" href="styles.css?v=2.9">
+    <link rel="stylesheet" href="styles.css?v=3.0">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="manifest" href="manifest.json">
@@ -139,14 +139,12 @@
                 <span>Déficit:</span>
                 <span id="dashboard-deficit-value">R$ 0,00</span>
             </div>
-            <div class="dashboard-total-section hidden" id="dashboard-average-salary-row">
-                <span>Média de Despesas Mensal:</span>
-                <span id="dashboard-average-salary-value">R$ 0,00</span>
-            </div>
-            <div class="dashboard-total-section hidden" id="dashboard-average-wage-row">
-                <span>Média Salarial Mensal:</span>
-                <span id="dashboard-average-wage-value">R$ 0,00</span>
-            </div>
+            <details class="dashboard-averages hidden" id="dashboard-averages">
+                <summary>----------- Médias por Ano ---------</summary>
+                <div class="dashboard-average-row"><span>Média de Receitas:</span><span id="dashboard-average-income-value">R$ 0,00</span></div>
+                <div class="dashboard-average-row"><span>Média de Despesas:</span><span id="dashboard-average-expense-value">R$ 0,00</span></div>
+                <div class="dashboard-average-row"><span>Média de Salários:</span><span id="dashboard-average-wage-value">R$ 0,00</span></div>
+            </details>
             <div class="dashboard-section">
                 <h3>Tendência de Prejuízo</h3>
                 <div id="deficit-trend" class="trend-chart"></div>
@@ -460,7 +458,7 @@
 
     <script src="profiles.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="script.js?v=3.5"></script>
+    <script src="script.js?v=3.6"></script>
 </body>
 
 </html>

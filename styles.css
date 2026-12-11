@@ -1461,3 +1461,8 @@ input:checked+.slider:before {
     align-items: center;
     gap: 8px; /* Espaço entre a seta, o mês e a outra seta */
 }
+.dashboard-averages { background: var(--card-bg); padding: var(--spacing-md); border-radius: var(--radius-lg); margin-bottom: var(--spacing-md); box-shadow: var(--shadow-md); border: 1px solid var(--border-color); }
+.dashboard-averages summary { cursor: pointer; font-weight: 700; color: var(--text-secondary); text-align: center; }
+.dashboard-average-row { display: flex; justify-content: space-between; align-items: center; padding-top: var(--spacing-sm); }
+.dashboard-average-row span:first-child { font-weight: 600; color: var(--text-secondary); }
+.dashboard-average-row span:last-child { font-size: var(--font-lg); font-weight: 800; color: var(--primary-color); }

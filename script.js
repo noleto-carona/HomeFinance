@@ -49,9 +49,9 @@ const categoryChartEl = document.getElementById('category-chart');
 const dashboardTitleEl = document.getElementById('dashboard-chart-title');
 const dashboardTotalValueEl = document.getElementById('dashboard-total-value');
 const dashboardDeficitValueEl = document.getElementById('dashboard-deficit-value');
-const dashboardAverageSalaryRowEl = document.getElementById('dashboard-average-salary-row');
-const dashboardAverageSalaryValueEl = document.getElementById('dashboard-average-salary-value');
-const dashboardAverageWageRowEl = document.getElementById('dashboard-average-wage-row');
+const dashboardAveragesEl = document.getElementById('dashboard-averages');
+const dashboardAverageIncomeValueEl = document.getElementById('dashboard-average-income-value');
+const dashboardAverageExpenseValueEl = document.getElementById('dashboard-average-expense-value');
 const dashboardAverageWageValueEl = document.getElementById('dashboard-average-wage-value');
 const deficitTrendEl = document.getElementById('deficit-trend');
 const scopeBtns = document.querySelectorAll('.scope-btn[data-scope]');
@@ -702,24 +702,21 @@ function renderDashboard(monthlyList) {
     });
 
     dashboardTotalValueEl.textContent = formatCurrency(total);
-    if (dashboardAverageSalaryRowEl && dashboardAverageSalaryValueEl) {
+    if (dashboardAveragesEl) {
         const isAnnual = dashboardScope === 'annual';
-        dashboardAverageSalaryRowEl.classList.toggle('hidden', !isAnnual);
-        dashboardAverageSalaryValueEl.textContent = formatCurrency(total / 12);
-    }
-    if (dashboardAverageWageRowEl && dashboardAverageWageValueEl) {
-        const isAnnual = dashboardScope === 'annual';
-        dashboardAverageWageRowEl.classList.toggle('hidden', !isAnnual);
-        let salaryTotal = 0;
+        dashboardAveragesEl.classList.toggle('hidden', !isAnnual);
+        let incomeTotal = 0, salaryTotal = 0;
         if (isAnnual) {
             const year = currentDate.getFullYear();
             for (let m = 0; m < 12; m++) {
-                salaryTotal += getIncomeEntries(monthlySettings[`${year}-${m}`] || {})
-                    .filter(e => e.type === 'Salário')
-                    .reduce((sum, e) => sum + e.receivedAmount, 0);
+                const entries = getIncomeEntries(monthlySettings[`${year}-${m}`] || {});
+                incomeTotal += entries.reduce((sum, e) => sum + e.receivedAmount, 0);
+                salaryTotal += entries.filter(e => e.type === 'Salário').reduce((sum, e) => sum + e.receivedAmount, 0);
             }
         }
-        dashboardAverageWageValueEl.textContent = formatCurrency(salaryTotal / 12);
+        if (dashboardAverageIncomeValueEl) dashboardAverageIncomeValueEl.textContent = formatCurrency(incomeTotal / 12);
+        if (dashboardAverageExpenseValueEl) dashboardAverageExpenseValueEl.textContent = formatCurrency(total / 12);
+        if (dashboardAverageWageValueEl) dashboardAverageWageValueEl.textContent = formatCurrency(salaryTotal / 12);
     }
 
     if (dashboardDeficitValueEl) {
