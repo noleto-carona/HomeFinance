@@ -87,7 +87,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -258,7 +258,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -411,7 +411,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -564,7 +564,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -699,7 +699,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -825,7 +825,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -951,7 +951,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -1095,7 +1095,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -1221,7 +1221,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -1347,7 +1347,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -1473,7 +1473,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -1608,7 +1608,7 @@
       "description": "INTERNET",
       "amount": 100,
       "day": 10,
-      "category": "INTERNET",
+      "category": "Internet",
       "paid": true
     },
     {
@@ -1658,7 +1658,7 @@
     "Alimentação",
     "Saúde",
     "Telefonia",
-    "INTERNET"
+    "Internet"
   ],
   "monthlySettings": {
     "2026-1": {
@@ -2163,5 +2163,5 @@
     "2026-7": true,
     "2026-9": true
   },
-  "backupDate": "2026-12-11T00:58:20.564Z"
+  "backupDate": "2026-12-11T00:58:32.007Z"
 }
