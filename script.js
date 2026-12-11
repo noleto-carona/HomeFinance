@@ -236,11 +236,12 @@ function computeMonthlyExpensesTotal(key) {
 }
 
 function computeCumulativeDeficit() {
-    const keys = new Set([...Object.keys(monthlySettings), ...expenses.map(e => e.monthKey)]);
+    const year = currentDate.getFullYear();
     let sum = 0;
-    keys.forEach(key => {
+    for (let m = 0; m <= currentDate.getMonth(); m++) {
+        const key = `${year}-${m}`;
         sum += computeMonthlyExpensesTotal(key) - computeIncomeForMonthKey(key);
-    });
+    }
     return Math.max(0, sum);
 }
 
