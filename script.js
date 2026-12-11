@@ -621,7 +621,7 @@ function downloadDashboardPdf() {
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
-    doc.text(balance >= 0 ? 'Saldo do período' : 'Déficit do período', 18, y + 2.5);
+    doc.text(balance >= 0 ? 'Superávit do período' : 'Déficit do período', 18, y + 2.5);
     doc.text(formatCurrency(balance), 192, y + 2.5, { align: 'right' });
     y += 12;
 
