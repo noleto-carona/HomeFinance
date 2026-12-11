@@ -626,6 +626,22 @@ function downloadDashboardPdf() {
     doc.text(formatCurrency(balance), 192, y + 2.5, { align: 'right' });
     y += 12;
 
+    if (annual) {
+        const salaryTotal = incomeEntries.filter(e => e.type === 'Salário').reduce((sum, e) => sum + e.receivedAmount, 0);
+        section('Médias por Ano');
+        const averageRow = (label, value, color) => {
+            ensureSpace(7);
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(30, 41, 59);
+            doc.text(label, 16, y);
+            doc.setFont('helvetica', 'bold'); doc.setTextColor(color[0], color[1], color[2]);
+            doc.text(formatCurrency(value), 194, y, { align: 'right' });
+            y += 6;
+        };
+        averageRow('Média de Receitas', incomeTotal / 12, [16, 185, 129]);
+        averageRow('Média de Despesas', expenseTotal / 12, [239, 68, 68]);
+        averageRow('Média de Salários', salaryTotal / 12, salaryTotal >= expenseTotal ? [16, 185, 129] : [239, 68, 68]);
+    }
+
     section('Gastos por categoria');
     sortedCategories.forEach(([name, value], index) => {
         ensureSpace(11);
