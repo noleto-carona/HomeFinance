@@ -1369,15 +1369,6 @@
       "paid": true
     },
     {
-      "id": 1790908964172.3154,
-      "monthKey": "2026-9",
-      "description": "RÉGIS NUBANK EMPRÉSTIMO",
-      "amount": 0,
-      "day": 12,
-      "category": "Moradia",
-      "paid": true
-    },
-    {
       "id": 1791286919815,
       "monthKey": "2026-9",
       "description": "Celular pai 2/5",
@@ -2163,5 +2154,5 @@
     "2026-7": true,
     "2026-9": false
   },
-  "backupDate": "2026-12-11T11:57:57.516Z"
+  "backupDate": "2026-12-11T11:58:18.995Z"
 }
