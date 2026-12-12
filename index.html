@@ -466,7 +466,7 @@
     <script>
     (function(){
       function loadRates(){
-        fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL').then(r=>r.json()).then(j=>{var v=parseFloat(j.USDBRL.bid); if(v) document.getElementById('bubble-dollar-value').textContent='R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2});}).catch(()=>{});
+        fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL').then(r=>r.json()).then(j=>{var v=parseFloat(j.USDBRL.bid); if(v) document.getElementById('bubble-dollar-value').textContent='R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}).catch(()=>{});
         fetch('https://brasilapi.com.br/api/taxas/v1/selic').then(r=>r.json()).then(j=>{var v=parseFloat(j.valor); if(v) document.getElementById('bubble-selic-value').textContent=v.toLocaleString('pt-BR',{minimumFractionDigits:2})+'% a.a.';}).catch(()=>{});
       }
       document.querySelectorAll('.market-bubble').forEach(function(bubble){
