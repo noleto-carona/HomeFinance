@@ -463,6 +463,30 @@
     <script src="profiles.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="script.js?v=4.8"></script>
+    <script>
+    (function(){
+      function loadRates(){
+        fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL').then(r=>r.json()).then(j=>{var v=parseFloat(j.USDBRL.bid); if(v) document.getElementById('bubble-dollar-value').textContent='R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2});}).catch(()=>{});
+        fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json').then(r=>r.json()).then(j=>{var v=parseFloat(j[0].valor); if(v) document.getElementById('bubble-selic-value').textContent=v.toLocaleString('pt-BR',{minimumFractionDigits:2})+'% a.a.';}).catch(()=>{});
+      }
+      document.querySelectorAll('.market-bubble').forEach(function(bubble){
+        var saved=null; try{saved=JSON.parse(localStorage.getItem('bubble-pos-'+bubble.id));}catch(e){}
+        function place(x,y){bubble.style.position='fixed';bubble.style.left=x+'px';bubble.style.top=y+'px';bubble.style.right='auto';bubble.style.bottom='auto';bubble.style.margin='0';}
+        if(saved) place(saved.x,saved.y);
+        var sx,sy,ox,oy,drag=false;
+        function down(cx,cy){drag=true;bubble.classList.add('dragging');var r=bubble.getBoundingClientRect();sx=cx;sy=cy;ox=r.left;oy=r.top;place(ox,oy);}
+        function move(cx,cy){if(!drag)return;place(Math.min(Math.max(0,ox+cx-sx),innerWidth-bubble.offsetWidth),Math.min(Math.max(0,oy+cy-sy),innerHeight-bubble.offsetHeight));}
+        function up(){if(!drag)return;drag=false;bubble.classList.remove('dragging');try{localStorage.setItem('bubble-pos-'+bubble.id,JSON.stringify({x:parseFloat(bubble.style.left),y:parseFloat(bubble.style.top)}));}catch(e){}}
+        bubble.addEventListener('pointerdown',function(ev){down(ev.clientX,ev.clientY);try{bubble.setPointerCapture(ev.pointerId);}catch(e){}ev.preventDefault();});
+        bubble.addEventListener('pointermove',function(ev){move(ev.clientX,ev.clientY);});
+        bubble.addEventListener('pointerup',up); bubble.addEventListener('pointercancel',up);
+        bubble.addEventListener('touchstart',function(ev){down(ev.touches[0].clientX,ev.touches[0].clientY);ev.preventDefault();},{passive:false});
+        document.addEventListener('touchmove',function(ev){if(drag){move(ev.touches[0].clientX,ev.touches[0].clientY);ev.preventDefault();}},{passive:false});
+        document.addEventListener('touchend',up);
+      });
+      loadRates();
+    })();
+    </script>
 </body>
 
 </html>
