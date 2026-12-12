@@ -448,6 +448,7 @@ function render() {
     renderExpenses(currentExpenses);
     renderSummary(currentExpenses);
     renderDashboard(currentExpenses);
+    updateMarketRates();
     renderSettings();
 
     // Botão copiar mês anterior
@@ -2242,9 +2243,9 @@ document.querySelectorAll('.market-bubble').forEach(function (bubble) {
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem('bubble-pos-' + bubble.id)); } catch (e) {}
     if (saved) { bubble.style.position = 'fixed'; bubble.style.left = saved.x + 'px'; bubble.style.top = saved.y + 'px'; bubble.style.right = 'auto'; bubble.style.bottom = 'auto'; bubble.style.margin = '0'; }
-    var startX, startY, origX, origY, dragging = false;
+    var startX, startY, origX, origY, dragging = false; bubble.classList.remove('dragging');
     bubble.addEventListener('pointerdown', function (ev) {
-        dragging = true;
+        dragging = true; bubble.classList.add('dragging');
         var r = bubble.getBoundingClientRect();
         startX = ev.clientX; startY = ev.clientY; origX = r.left; origY = r.top;
         bubble.style.position = 'fixed'; bubble.style.left = origX + 'px'; bubble.style.top = origY + 'px'; bubble.style.right = 'auto'; bubble.style.bottom = 'auto'; bubble.style.margin = '0';
@@ -2259,7 +2260,7 @@ document.querySelectorAll('.market-bubble').forEach(function (bubble) {
     });
     function endDrag() {
         if (!dragging) return;
-        dragging = false;
+        dragging = false; bubble.classList.remove('dragging');
         try { localStorage.setItem('bubble-pos-' + bubble.id, JSON.stringify({ x: parseFloat(bubble.style.left), y: parseFloat(bubble.style.top) })); } catch (e) {}
     }
     bubble.addEventListener('pointerup', endDrag);
