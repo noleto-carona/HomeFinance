@@ -1469,3 +1469,11 @@ input:checked+.slider:before {
 
 .dashboard-average-row span.average-positive { color: #10b981; }
 .dashboard-average-row span.average-negative { color: #ef4444; }
+
+#market-bubbles { position: fixed; right: 14px; bottom: 92px; z-index: 999; display: flex; flex-direction: column; gap: 10px; }
+.market-bubble { width: 76px; height: 76px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 6px 18px rgba(0,0,0,.35), inset 0 -8px 16px rgba(0,0,0,.25), inset 0 8px 14px rgba(255,255,255,.35); text-align: center; }
+.market-bubble:active { cursor: grabbing; }
+.bubble-dollar { background: radial-gradient(circle at 32% 28%, #6ee7b7, #059669 65%, #065f46); }
+.bubble-selic { background: radial-gradient(circle at 32% 28%, #c4b5fd, #7c3aed 65%, #4c1d95); }
+.bubble-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; opacity: .92; }
+.bubble-value { font-size: 14px; font-weight: 800; line-height: 1.15; }

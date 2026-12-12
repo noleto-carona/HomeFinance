@@ -757,6 +757,7 @@ function renderDashboard(monthlyList) {
     }
 
     renderDeficitTrend(currentDate.getFullYear());
+    updateMarketRates();
 
     const sortedCats = Object.entries(categoriesSum)
         .sort(([, a], [, b]) => b - a);
@@ -2217,3 +2218,50 @@ if ('serviceWorker' in navigator) {
         }
     });
 }
+let marketRatesLoaded = false;
+async function updateMarketRates() {
+    if (marketRatesLoaded) return;
+    marketRatesLoaded = true;
+    const dollarEl = document.getElementById('bubble-dollar-value');
+    const selicEl = document.getElementById('bubble-selic-value');
+    try {
+        const r = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL');
+        const j = await r.json();
+        const bid = parseFloat(j.USDBRL.bid);
+        if (dollarEl && bid) dollarEl.textContent = formatCurrency(bid);
+    } catch (e) { if (dollarEl) dollarEl.textContent = '—'; }
+    try {
+        const r = await fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json');
+        const j = await r.json();
+        const v = parseFloat(j[0].valor);
+        if (selicEl && v) selicEl.textContent = v.toLocaleString('pt-BR', {minimumFractionDigits: 2}) + '% a.a.';
+    } catch (e) { if (selicEl) selicEl.textContent = '—'; }
+}
+
+document.querySelectorAll('.market-bubble').forEach(function (bubble) {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('bubble-pos-' + bubble.id)); } catch (e) {}
+    if (saved) { bubble.style.position = 'fixed'; bubble.style.left = saved.x + 'px'; bubble.style.top = saved.y + 'px'; bubble.style.right = 'auto'; bubble.style.bottom = 'auto'; bubble.style.margin = '0'; }
+    var startX, startY, origX, origY, dragging = false;
+    bubble.addEventListener('pointerdown', function (ev) {
+        dragging = true;
+        var r = bubble.getBoundingClientRect();
+        startX = ev.clientX; startY = ev.clientY; origX = r.left; origY = r.top;
+        bubble.style.position = 'fixed'; bubble.style.left = origX + 'px'; bubble.style.top = origY + 'px'; bubble.style.right = 'auto'; bubble.style.bottom = 'auto'; bubble.style.margin = '0';
+        bubble.setPointerCapture(ev.pointerId);
+        ev.preventDefault();
+    });
+    bubble.addEventListener('pointermove', function (ev) {
+        if (!dragging) return;
+        var x = Math.min(Math.max(0, origX + ev.clientX - startX), window.innerWidth - bubble.offsetWidth);
+        var y = Math.min(Math.max(0, origY + ev.clientY - startY), window.innerHeight - bubble.offsetHeight);
+        bubble.style.left = x + 'px'; bubble.style.top = y + 'px';
+    });
+    function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        try { localStorage.setItem('bubble-pos-' + bubble.id, JSON.stringify({ x: parseFloat(bubble.style.left), y: parseFloat(bubble.style.top) })); } catch (e) {}
+    }
+    bubble.addEventListener('pointerup', endDrag);
+    bubble.addEventListener('pointercancel', endDrag);
+});
