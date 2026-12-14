@@ -2071,7 +2071,7 @@
       "salary": 7480,
       "otherIncome": 1760,
       "cardReimburse": 0,
-      "loanReturn": 1611,
+      "loanReturn": 1971,
       "incomeEntries": [
         {
           "id": "legacy-salary",
@@ -2121,9 +2121,9 @@
           "id": 1796923892046,
           "name": "IrisCake",
           "type": "Devolução",
-          "amount": 400,
+          "amount": 760,
           "expectedAmount": 760,
-          "receivedAmount": 400,
+          "receivedAmount": 760,
           "note": "",
           "carriedToMonthKey": "2027-0",
           "carriedEntryId": 1796925030946
@@ -2164,5 +2164,5 @@
     "2026-10": true,
     "2026-11": false
   },
-  "backupDate": "2026-12-14T11:09:59.996Z"
+  "backupDate": "2026-12-14T11:10:14.952Z"
 }
