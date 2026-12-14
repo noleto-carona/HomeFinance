@@ -2018,7 +2018,7 @@
       "salary": 8600,
       "otherIncome": 1165,
       "cardReimburse": 0,
-      "loanReturn": 950,
+      "loanReturn": 550,
       "incomeEntries": [
         {
           "id": "legacy-salary",
@@ -2027,7 +2027,9 @@
           "amount": 8600,
           "expectedAmount": 8600,
           "receivedAmount": 8600,
-          "note": ""
+          "note": "",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         },
         {
           "id": "legacy-other-income",
@@ -2036,16 +2038,20 @@
           "amount": 1165,
           "expectedAmount": 1165,
           "receivedAmount": 1165,
-          "note": ""
+          "note": "",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         },
         {
           "id": "legacy-card-reimburse",
           "name": "Devolução de cartão",
           "type": "Devolução",
-          "amount": 800,
+          "amount": 400,
           "expectedAmount": 800,
-          "receivedAmount": 800,
-          "note": "Cartão"
+          "receivedAmount": 400,
+          "note": "Cartão",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         },
         {
           "id": "legacy-loan-return",
@@ -2054,7 +2060,9 @@
           "amount": 150,
           "expectedAmount": 150,
           "receivedAmount": 150,
-          "note": "Empréstimos"
+          "note": "Empréstimos",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         }
       ]
     },
@@ -2156,5 +2164,5 @@
     "2026-10": false,
     "2026-11": false
   },
-  "backupDate": "2026-12-14T11:09:40.303Z"
+  "backupDate": "2026-12-14T11:09:52.459Z"
 }
