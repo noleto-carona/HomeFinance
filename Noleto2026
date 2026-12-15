@@ -1637,6 +1637,132 @@
       "day": 10,
       "category": "Cartão de Crédito",
       "paid": true
+    },
+    {
+      "id": 1797339041762.2476,
+      "monthKey": "2027-0",
+      "description": "AGUA / DEB.AUT",
+      "amount": 125.89,
+      "day": 7,
+      "category": "Moradia",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.542,
+      "monthKey": "2027-0",
+      "description": "ALUGUEL",
+      "amount": 1120,
+      "day": 10,
+      "category": "Moradia",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.5159,
+      "monthKey": "2027-0",
+      "description": "CARTÃO CAIXA 4441",
+      "amount": 84.35,
+      "day": 9,
+      "category": "Cartão de Crédito",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.855,
+      "monthKey": "2027-0",
+      "description": "ENERGIA / DEB.AUTO",
+      "amount": 332.63,
+      "day": 10,
+      "category": "Moradia",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.6953,
+      "monthKey": "2027-0",
+      "description": "CARTÃO CAIXA 0287",
+      "amount": 1744.9,
+      "day": 11,
+      "category": "Cartão de Crédito",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.9556,
+      "monthKey": "2027-0",
+      "description": "CLARO / DEB.AUTO",
+      "amount": 140,
+      "day": 12,
+      "category": "Telefonia",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.4265,
+      "monthKey": "2027-0",
+      "description": "MANUTENÇÃO CX",
+      "amount": 16,
+      "day": 12,
+      "category": "Serviços",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.7363,
+      "monthKey": "2027-0",
+      "description": "SEGURO VIDA BB",
+      "amount": 50.43,
+      "day": 13,
+      "category": "Saúde",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.3713,
+      "monthKey": "2027-0",
+      "description": "BOLETO ITAU SIENA",
+      "amount": 554,
+      "day": 15,
+      "category": "Transporte",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.2764,
+      "monthKey": "2027-0",
+      "description": "INTERNET",
+      "amount": 100,
+      "day": 10,
+      "category": "Internet",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.1377,
+      "monthKey": "2027-0",
+      "description": "CredFatto Murfato",
+      "amount": 1774.89,
+      "day": 10,
+      "category": "Cartão de Crédito",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.005,
+      "monthKey": "2027-0",
+      "description": "CARTÃO C6 BANK",
+      "amount": 3015.98,
+      "day": 10,
+      "category": "Cartão de Crédito",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.6194,
+      "monthKey": "2027-0",
+      "description": "PRESENTE HEVELLYN 2/3",
+      "amount": 88,
+      "day": 10,
+      "category": "Outros",
+      "paid": false
+    },
+    {
+      "id": 1797339041762.0562,
+      "monthKey": "2027-0",
+      "description": "CARTÃO NU BANK ",
+      "amount": 477.44,
+      "day": 10,
+      "category": "Cartão de Crédito",
+      "paid": false
     }
   ],
   "categories": [
@@ -2164,5 +2290,5 @@
     "2026-10": true,
     "2026-11": true
   },
-  "backupDate": "2026-12-15T12:50:35.327Z"
+  "backupDate": "2026-12-15T12:50:43.723Z"
 }
