@@ -1763,6 +1763,15 @@
       "day": 10,
       "category": "Cartão de Crédito",
       "paid": false
+    },
+    {
+      "id": 1797867024396,
+      "monthKey": "2027-0",
+      "description": "ENERGIA SOGRA",
+      "amount": 1000,
+      "day": 10,
+      "category": "Moradia",
+      "paid": false
     }
   ],
   "categories": [
@@ -2290,5 +2299,5 @@
     "2026-10": true,
     "2026-11": true
   },
-  "backupDate": "2026-12-21T15:29:07.060Z"
+  "backupDate": "2026-12-21T15:30:25.948Z"
 }
