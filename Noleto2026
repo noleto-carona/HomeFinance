@@ -1669,7 +1669,7 @@
       "id": 1797339041762.855,
       "monthKey": "2027-0",
       "description": "ENERGIA / DEB.AUTO",
-      "amount": 332.63,
+      "amount": 360.33,
       "day": 10,
       "category": "Moradia",
       "paid": false
@@ -2290,5 +2290,5 @@
     "2026-10": true,
     "2026-11": true
   },
-  "backupDate": "2026-12-21T15:26:36.380Z"
+  "backupDate": "2026-12-21T15:27:50.628Z"
 }
