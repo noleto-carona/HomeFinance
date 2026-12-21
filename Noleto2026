@@ -2225,7 +2225,7 @@
           "name": "13° Salário",
           "type": "Outra receita",
           "amount": 1760,
-          "expectedAmount": 3132.8,
+          "expectedAmount": 3206,
           "receivedAmount": 1760,
           "note": "1° Parcela recebida",
           "carriedToMonthKey": "",
@@ -2319,5 +2319,5 @@
     "2026-10": true,
     "2026-11": false
   },
-  "backupDate": "2026-12-21T15:38:04.400Z"
+  "backupDate": "2026-12-21T15:38:51.322Z"
 }
