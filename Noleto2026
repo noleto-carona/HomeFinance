@@ -1759,7 +1759,7 @@
       "id": 1797339041762.0562,
       "monthKey": "2027-0",
       "description": "CARTÃO NU BANK ",
-      "amount": 477.44,
+      "amount": 60,
       "day": 10,
       "category": "Cartão de Crédito",
       "paid": false
@@ -2290,5 +2290,5 @@
     "2026-10": true,
     "2026-11": true
   },
-  "backupDate": "2026-12-21T15:25:31.608Z"
+  "backupDate": "2026-12-21T15:26:36.380Z"
 }
