@@ -1651,7 +1651,7 @@
       "id": 1797339041762.542,
       "monthKey": "2027-0",
       "description": "ALUGUEL",
-      "amount": 1120,
+      "amount": 1220,
       "day": 10,
       "category": "Moradia",
       "paid": false
@@ -2341,5 +2341,5 @@
     "2026-10": true,
     "2026-11": true
   },
-  "backupDate": "2026-12-24T01:04:49.019Z"
+  "backupDate": "2026-12-24T01:14:28.594Z"
 }
