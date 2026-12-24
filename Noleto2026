@@ -1678,7 +1678,7 @@
       "id": 1797339041762.6953,
       "monthKey": "2027-0",
       "description": "CARTÃO CAIXA 0287",
-      "amount": 2099,
+      "amount": 2114.78,
       "day": 11,
       "category": "Cartão de Crédito",
       "paid": false
@@ -2330,5 +2330,5 @@
     "2026-10": true,
     "2026-11": true
   },
-  "backupDate": "2026-12-24T00:55:56.009Z"
+  "backupDate": "2026-12-24T01:01:25.774Z"
 }
