@@ -2280,7 +2280,7 @@
       "salary": 7129,
       "otherIncome": 0,
       "cardReimburse": 0,
-      "loanReturn": 681,
+      "loanReturn": 3599,
       "incomeEntries": [
         {
           "id": 1797867446720,
@@ -2325,6 +2325,17 @@
           "note": "Previsão salário",
           "carriedToMonthKey": "",
           "carriedEntryId": ""
+        },
+        {
+          "id": 1798683343988,
+          "name": "FRANCY IRES",
+          "type": "Devolução",
+          "amount": 2918,
+          "expectedAmount": 2918,
+          "receivedAmount": 2918,
+          "note": "Esprestimo",
+          "carriedToMonthKey": "",
+          "carriedEntryId": ""
         }
       ]
     },
@@ -2350,5 +2361,5 @@
     "2026-10": true,
     "2026-11": true
   },
-  "backupDate": "2026-12-31T02:13:33.421Z"
+  "backupDate": "2026-12-31T02:15:45.519Z"
 }
