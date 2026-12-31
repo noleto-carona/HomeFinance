@@ -2271,7 +2271,7 @@
       "salary": 7129,
       "otherIncome": 0,
       "cardReimburse": 0,
-      "loanReturn": 1188,
+      "loanReturn": 681,
       "incomeEntries": [
         {
           "id": 1797867446720,
@@ -2288,9 +2288,9 @@
           "id": 1797867966262,
           "name": "Ires.Cake",
           "type": "Devolução",
-          "amount": 507,
+          "amount": 0,
           "expectedAmount": 507,
-          "receivedAmount": 507,
+          "receivedAmount": 0,
           "note": "CrediFatto",
           "carriedToMonthKey": "",
           "carriedEntryId": ""
@@ -2341,5 +2341,5 @@
     "2026-10": true,
     "2026-11": true
   },
-  "backupDate": "2026-12-31T02:06:26.396Z"
+  "backupDate": "2026-12-31T02:06:57.959Z"
 }
