@@ -1777,7 +1777,7 @@
       "id": 1798682962503,
       "monthKey": "2027-0",
       "description": "ires.cake Confeitaria",
-      "amount": 3700,
+      "amount": 4779.97,
       "day": 10,
       "category": "Ajuda de Custo",
       "paid": false
@@ -2350,5 +2350,5 @@
     "2026-10": true,
     "2026-11": true
   },
-  "backupDate": "2026-12-31T02:09:24.533Z"
+  "backupDate": "2026-12-31T02:13:33.421Z"
 }
